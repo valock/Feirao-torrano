@@ -1,0 +1,26 @@
+{
+  "fps": 30,
+  "duracao": 35,
+  "cenas": [
+    {"id": "s1", "nome": "1 · Gancho", "de": 0, "ate": 2.5},
+    {"id": "s2", "nome": "2 · Enquadramento", "de": 2.5, "ate": 8.8},
+    {"id": "s3", "nome": "3 · Renda e faixa", "de": 8.8, "ate": 14.6},
+    {"id": "s4", "nome": "4 · FGTS", "de": 14.6, "ate": 20.0},
+    {"id": "s5", "nome": "5 · Subsídio", "de": 20.0, "ate": 25.0},
+    {"id": "s6", "nome": "6 · Passo a passo", "de": 25.0, "ate": 30.3},
+    {"id": "s7", "nome": "7 · Urgência + CTA", "de": 30.3, "ate": 35.0}
+  ],
+  "narracao": {
+    "arquivo": "public/audio/narracao.mp3",
+    "obs": "de/ate = trecho do MP3 (cortado no meio das pausas); em = segundo do vídeo onde o trecho começa",
+    "trechos": [
+      {"cena": "s1", "de": 0.0, "ate": 2.27, "em": 0.0, "texto": "Quer comprar pelo Minha Casa Minha Vida?"},
+      {"cena": "s2", "de": 2.27, "ate": 8.22, "em": 2.58, "texto": "Primeiro, veja se você se enquadra: renda, CPF sem restrição e primeiro imóvel."},
+      {"cena": "s3", "de": 8.22, "ate": 13.67, "em": 8.9, "texto": "Sua renda define a faixa. E a faixa define a taxa e a possibilidade de subsídio."},
+      {"cena": "s4", "de": 13.67, "ate": 18.5, "em": 14.71, "texto": "O FGTS pode ajudar na entrada, se você tiver saldo e atender às regras."},
+      {"cena": "s5", "de": 18.5, "ate": 22.34, "em": 20.13, "texto": "Subsídio? Existe a possibilidade. Depende do seu perfil."},
+      {"cena": "s6", "de": 22.34, "ate": 26.97, "em": 25.14, "texto": "Simulação pela Caixa, escolha do imóvel, análise de crédito e assinatura."},
+      {"cena": "s7", "de": 26.97, "ate": 30.12, "em": 30.39, "texto": "Vagas e condições mudam. Chame agora no WhatsApp!"}
+    ]
+  }
+}
