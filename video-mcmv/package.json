@@ -1,0 +1,24 @@
+{
+  "name": "video-mcmv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vídeo vertical de motion graphics (Remotion) — corretagem pelo Minha Casa Minha Vida em Uberlândia",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MCMV out/mcmv.mp4",
+    "still": "remotion still src/index.ts MCMV out/still.png --frame=1040",
+    "checar": "bash scripts/checar-frames.sh out/mcmv.mp4",
+    "audio": "python3 scripts/gerar_audio.py"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}
