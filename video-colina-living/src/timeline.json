@@ -1,0 +1,24 @@
+{
+  "fps": 30,
+  "duracao": 51.87,
+  "obs": "Tempos em segundos. Provisórios até chegar a narração gravada pelo Marco; depois, cada cena é reajustada à voz (como no vídeo MCMV).",
+  "cenas": [
+    {"id": "s1", "nome": "1 · Abertura (canteiro)", "de": 0.0, "ate": 6.73},
+    {"id": "s2", "nome": "2 · Mapa: Rota Gourmet e Praia Clube", "de": 6.73, "ate": 14.57},
+    {"id": "s3", "nome": "3 · Rota Gourmet (Av. Francisco Galassi)", "de": 14.57, "ate": 20.33},
+    {"id": "s4", "nome": "4 · O prédio", "de": 20.33, "ate": 31.37},
+    {"id": "s5", "nome": "5 · Preço e conclusão prevista", "de": 31.37, "ate": 40.2},
+    {"id": "s6", "nome": "6 · Chamada (WhatsApp)", "de": 40.2, "ate": 51.87}
+  ],
+  "narracao": {
+    "arquivo": "public/audio/narracao.wav",
+    "trechos": [
+      {"de": 0.92, "ate": 7.07, "em": 0.25},
+      {"de": 7.37, "ate": 14.62, "em": 6.983},
+      {"de": 14.97, "ate": 20.14, "em": 14.817},
+      {"de": 20.52, "ate": 30.94, "em": 20.583},
+      {"de": 31.2, "ate": 39.42, "em": 31.617},
+      {"de": 40.92, "ate": 50.32, "em": 40.45}
+    ]
+  }
+}
