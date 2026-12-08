@@ -1,335 +1,697 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feirão da Habitação Torrano | Qual imóvel cabe na renda</title>
-<meta name="description" content="Digite a renda do cliente, marque as preferências e veja quais empreendimentos do Feirão da Habitação Torrano em Uberlândia cabem no Minha Casa Minha Vida.">
-<link rel="icon" href="img/logo-torrano.svg">
-<style>
-:root{--red:#ED1C24;--red2:#c4141b;--ink:#231F20;--navy:#0f2a56;--mut:#5d6470;--bg:#f4f6fa;--card:#fff;--line:#e2e6ee;--ok:#13804a;--okbg:#e6f6ec;--warn:#9a6200;--warnbg:#fff4dc;--no:#a12a2a;--nobg:#fbe9e9}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-header{background:var(--navy);color:#fff;padding:18px 16px 22px}
-.wrap{max-width:1080px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.top img{height:44px}
-.top .tag{font-size:13px;opacity:.85}
-h1{font-size:clamp(22px,4vw,32px);margin:16px 0 4px}
-h1 span{color:#ffd23f}
-header p{margin:0;opacity:.9}
-main{padding:20px 16px 40px}
-.grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.panel h2{font-size:17px;margin:0 0 12px}
-label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
-input[type=text],input[type=number],select{width:100%;padding:11px 12px;border:1px solid #c9cfda;border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
-.renda{font-size:22px!important;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips label{cursor:pointer}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-block;padding:7px 11px;border:1px solid #c9cfda;border-radius:999px;font-size:13px;background:#fff;user-select:none}
-.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
-.chips input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
-.tg{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0;cursor:pointer}
-.tg input{width:18px;height:18px;accent-color:var(--red)}
-.hint{font-size:12px;color:var(--mut);margin-top:4px}
-.resumo{background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:16px}
-.resumo .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
-.resumo .k div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px}
-.resumo small{display:block;opacity:.8;font-size:12px}
-.resumo b{font-size:19px}
-.empty{color:var(--mut);text-align:center;padding:40px 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;position:relative}
-.card.top1{border:2px solid var(--red);box-shadow:0 6px 20px rgba(237,28,36,.12)}
-.ribbon{position:absolute;top:-11px;left:14px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
-.ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ch h3{margin:0;font-size:18px}
-.ch .cons{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.badge{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;align-self:flex-start}
-.b-ok{background:var(--okbg);color:var(--ok)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-no{background:var(--nobg);color:var(--no)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;margin:12px 0;font-size:14px}
-.facts small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.03em}
-.prefs{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
-.prefs span{padding:3px 8px;border-radius:6px;background:#eef1f6}
-.prefs .y{background:var(--okbg);color:var(--ok)}.prefs .n{background:var(--nobg);color:var(--no)}
-.bar{height:8px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:10px 0 4px}
-.bar i{display:block;height:100%;background:var(--ok)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:#1fa855;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:11px 14px;font-size:14px;border:0;cursor:pointer}
-.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--navy)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-details.more{margin-top:8px;font-size:13px;color:var(--mut)}
-.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.aviso{font-size:12px;color:var(--mut);margin-top:18px}
-footer{background:#fff;border-top:4px solid var(--red);padding:20px 16px;text-align:center;font-size:13px;color:var(--mut)}
-footer img{height:38px;display:block;margin:0 auto 8px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Casa Minha Vida PRO: Gerador de Documentos</title>
+    <meta name="description" content="Gere os documentos do cliente em PDF na hora: Pesquisa Cadastral, Carta de Cancelamento e Ficha de Renda Informal.">
+    <meta name="theme-color" content="#E11D2A">
+
+    <!-- Ícones -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/icon-512.png">
+    <link rel="apple-touch-icon" href="assets/icon-512.png">
+
+    <!-- Compartilhamento (WhatsApp / Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Minha Casa Minha Vida PRO">
+    <meta property="og:title" content="Minha Casa Minha Vida PRO: Gerador de Documentos">
+    <meta property="og:description" content="Documentos do cliente em PDF, na hora: Pesquisa Cadastral, Carta de Cancelamento e Ficha de Renda.">
+    <meta property="og:url" content="https://torrano.netlify.app/">
+    <meta property="og:image" content="https://torrano.netlify.app/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Minha Casa Minha Vida PRO: Gerador de Documentos">
+    <meta name="twitter:description" content="Documentos do cliente em PDF, na hora.">
+    <meta name="twitter:image" content="https://torrano.netlify.app/assets/og-image.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --red: #E11D2A;
+            --red-2: #FF3B4E;
+            --red-dark: #B0121E;
+            --red-soft: #FDECEE;
+            --red-soft-2: #FFF5F6;
+            --ink: #1B1D22;
+            --muted: #6E7078;
+            --line: #E4E6EB;
+            --bg: #F4F5F7;
+            --card: #FFFFFF;
+        }
+
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(120% 60% at 50% -10%, rgba(225,29,42,0.10) 0%, rgba(225,29,42,0) 55%),
+                var(--bg);
+            background-attachment: fixed;
+            color: var(--ink);
+            padding: clamp(18px, 4vw, 40px) clamp(14px, 4vw, 24px) 72px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrap { width: 100%; max-width: 560px; margin: 0 auto; position: relative; z-index: 1; }
+
+        /* ── Header ── */
+        .logo { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+        .logo .mark {
+            width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--red), var(--red-2));
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(225,29,42,0.3);
+        }
+        .logo span { font-family: 'Montserrat', sans-serif; font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+        .logo em { color: var(--red); font-style: normal; }
+        .logo-tag {
+            font-size: 0.55rem; font-weight: 800; color: var(--red);
+            border: 1.5px solid var(--red); border-radius: 5px;
+            padding: 2px 6px; font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px;
+        }
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 900;
+            letter-spacing: -0.7px; line-height: 1.1; margin-bottom: 6px;
+        }
+        .page-title em { color: var(--red); font-style: normal; }
+        .page-sub { color: var(--muted); font-size: clamp(0.85rem, 3.4vw, 0.95rem); margin-bottom: 24px; line-height: 1.5; }
+
+        /* ── Menu ── */
+        .menu { display: flex; gap: 8px; margin: 0 0 20px; flex-wrap: wrap; }
+        .menu a {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 9px 14px; border-radius: 999px;
+            background: #fff; border: 1.5px solid var(--line); color: var(--ink);
+            font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.8rem;
+            text-decoration: none; transition: border-color 0.18s, color 0.18s, background 0.18s;
+        }
+        .menu a:hover { border-color: var(--red); color: var(--red); }
+        .menu a.on { background: linear-gradient(135deg, var(--red), var(--red-2)); border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(225,29,42,0.25); }
+        .ou { display: flex; align-items: center; gap: 12px; color: #A9ABB3; font-size: 0.75rem; font-weight: 700; margin: 16px 0; text-transform: uppercase; letter-spacing: 1px; }
+        .ou::before, .ou::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+        .hint-branco { color: var(--muted); font-size: 0.76rem; text-align: center; margin-top: 9px; line-height: 1.45; }
+
+        /* ── Card ── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: clamp(20px, 5vw, 28px);
+            margin-bottom: 16px;
+            box-shadow: 0 6px 28px rgba(20,22,30,0.06);
+        }
+        .card.hidden { display: none; }
+        .card-step {
+            display: inline-flex; align-items: center; gap: 9px;
+            font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 800;
+            color: var(--red); text-transform: uppercase; letter-spacing: 1.2px;
+            margin-bottom: 14px;
+        }
+        .card-step .num {
+            width: 24px; height: 24px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--red), var(--red-2));
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            font-size: 0.74rem; box-shadow: 0 3px 9px rgba(225,29,42,0.32);
+        }
+        .card-h {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.15rem, 4.6vw, 1.35rem); font-weight: 800; margin-bottom: 5px;
+        }
+        .card-desc { color: var(--muted); font-size: 0.86rem; margin-bottom: 22px; line-height: 1.5; }
+
+        /* ── Fields ── */
+        .field { margin-bottom: 18px; }
+        .field label {
+            display: block; font-size: 0.76rem; font-weight: 700;
+            color: #3C3E45; margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif; letter-spacing: 0.2px;
+        }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            background: #fff;
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            padding: 14px 15px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.18s, box-shadow 0.18s;
+            -webkit-appearance: none; appearance: none;
+        }
+        .field select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236E7078' d='M6 8 0 2l1.4-1.4L6 5.2 10.6.6 12 2z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 15px center; padding-right: 40px;
+        }
+        .field textarea { resize: vertical; min-height: 84px; line-height: 1.5; }
+        .field input::placeholder, .field textarea::placeholder { color: #A9ABB3; }
+        .field input:focus, .field select:focus, .field textarea:focus {
+            border-color: var(--red); box-shadow: 0 0 0 3.5px rgba(225,29,42,0.14);
+        }
+        .field.err input, .field.err select { border-color: var(--red); box-shadow: 0 0 0 3.5px rgba(225,29,42,0.14); }
+        .field-msg { font-size: 0.74rem; color: var(--red); margin-top: 7px; font-weight: 600; display: none; }
+        .field.err .field-msg { display: block; }
+        .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        /* ── Buttons ── */
+        .btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%;
+            background: linear-gradient(135deg, var(--red), var(--red-2));
+            color: #fff; border: none; padding: 16px 24px;
+            border-radius: 13px; font-family: 'Montserrat', sans-serif;
+            font-weight: 800; font-size: 1rem; cursor: pointer;
+            box-shadow: 0 8px 22px rgba(225,29,42,0.32);
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(225,29,42,0.42); }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.55; cursor: default; transform: none; box-shadow: none; }
+        .btn-ghost {
+            background: #fff; box-shadow: none;
+            border: 1.5px solid var(--line); color: var(--ink);
+        }
+        .btn-ghost:hover { background: var(--red-soft-2); border-color: var(--red); color: var(--red); box-shadow: none; transform: translateY(-1px); }
+        .btn-back {
+            background: none; border: none; box-shadow: none; width: auto;
+            color: var(--muted); font-size: 0.83rem; font-weight: 700;
+            padding: 0; margin-bottom: 18px; justify-content: flex-start; gap: 6px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .btn-back:hover { color: var(--red); transform: none; box-shadow: none; }
+
+        /* ── Doc option cards ── */
+        .doc-opts { display: flex; flex-direction: column; gap: 12px; }
+        .doc-opt {
+            display: flex; align-items: center; gap: 14px;
+            background: #fff;
+            border: 1.5px solid var(--line);
+            border-radius: 14px; padding: 15px 16px;
+            cursor: pointer; text-align: left;
+            transition: background 0.18s, border-color 0.18s, transform 0.12s, box-shadow 0.18s;
+            -webkit-tap-highlight-color: transparent;
+            color: var(--ink);
+        }
+        .doc-opt:hover {
+            background: var(--red-soft-2); border-color: var(--red);
+            transform: translateY(-2px); box-shadow: 0 8px 20px rgba(225,29,42,0.12);
+        }
+        .doc-opt .ico {
+            flex-shrink: 0; width: 48px; height: 48px; border-radius: 13px;
+            background: var(--red-soft); display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+        .doc-opt .txt { flex: 1; min-width: 0; }
+        .doc-opt .t-title { display: block; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.98rem; }
+        .doc-opt .t-sub { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+        .doc-opt .arrow { color: var(--red); font-size: 1.25rem; font-weight: 700; flex-shrink: 0; }
+
+        .client-chip {
+            display: flex; align-items: center; gap: 11px;
+            background: var(--red-soft-2); border: 1px solid var(--red-soft);
+            border-radius: 12px; padding: 12px 14px; margin-bottom: 20px;
+        }
+        .client-chip .ci { font-size: 1.15rem; }
+        .client-chip .cn { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.9rem; word-break: break-word; }
+        .client-chip .cc { font-size: 0.76rem; color: var(--muted); margin-top: 1px; }
+
+        /* ── Success ── */
+        .success-ico { font-size: 3.4rem; text-align: center; margin-bottom: 10px; }
+        .success-h { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.45rem; text-align: center; margin-bottom: 8px; }
+        .success-h em { color: var(--red); font-style: normal; }
+        .success-p { color: var(--muted); font-size: 0.9rem; text-align: center; line-height: 1.55; margin-bottom: 24px; }
+        .success-actions { display: flex; flex-direction: column; gap: 11px; }
+
+        .foot { text-align: center; color: #9A9CA3; font-size: 0.72rem; margin-top: 22px; }
+        .foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted #C4C6CC; }
+        .foot a:hover { color: var(--red); border-color: var(--red); }
+
+        /* ── Responsivo ── */
+        @media (max-width: 400px) {
+            .row2 { grid-template-columns: 1fr; }
+            .doc-opt .ico { width: 42px; height: 42px; font-size: 1.3rem; border-radius: 11px; }
+        }
+        @media (min-width: 620px) {
+            .success-actions { flex-direction: row; }
+        }
+    </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="top">
-      <img src="img/logo-torrano-branco.svg" alt="Torrano Negócios Imobiliários">
-      <div class="tag">Feirão da Habitação · Uberlândia</div>
+<div class="wrap">
+
+    <div class="logo">
+        <span class="mark">🏠</span>
+        <span>Minha Casa <em>Minha Vida</em></span>
+        <span class="logo-tag">PRO</span>
     </div>
-    <h1>Qual imóvel do Feirão <span>cabe na renda</span> do cliente?</h1>
-    <p>Digite a renda, marque o que o cliente prefere e veja as opções em ordem de encaixe.</p>
-  </div>
-</header>
+    <nav class="menu" aria-label="Menu">
+        <a href="./" class="on">📄 Documentos</a>
+        <a href="videos/">🎬 Vídeos</a>
+        <a href="feirao/">🏠 Feirão</a>
+    </nav>
 
-<main>
-<div class="wrap grid">
-  <form class="panel" id="form" autocomplete="off" onsubmit="return false">
-    <h2>1. Renda e perfil</h2>
-    <label class="f" for="renda">Renda bruta familiar (R$ por mês)</label>
-    <input class="renda" id="renda" type="text" inputmode="numeric" placeholder="ex.: 3.500">
-    <div class="hint">Some a renda de todos que vão compor (casal, por exemplo).</div>
+    <h1 class="page-title">Gerador de <em>Documentos</em></h1>
+    <p class="page-sub">Preencha os dados do cliente e gere o documento em PDF, na hora.</p>
 
-    <label class="tg"><input type="checkbox" id="cotista"> Tem 3 anos ou mais de carteira assinada (FGTS)</label>
-    <label class="tg"><input type="checkbox" id="dep"> Casado ou tem filho/dependente</label>
+    <!-- ── STEP 1 · Dados base ── -->
+    <div class="card" id="card-base">
+        <div class="card-step"><span class="num">1</span> Dados do cliente</div>
+        <h2 class="card-h">Quem é o cliente?</h2>
+        <p class="card-desc">Nome e CPF são usados em todos os documentos.</p>
 
-    <label class="f" for="ano">Ano de nascimento do mais velho (opcional)</label>
-    <input id="ano" type="number" inputmode="numeric" placeholder="ex.: 1990" min="1940" max="2010">
+        <div class="field" id="fld-nome">
+            <label>Nome completo</label>
+            <input id="in-nome" type="text" placeholder="Ex: João da Silva Souza" autocomplete="off">
+            <div class="field-msg">Informe o nome completo.</div>
+        </div>
+        <div class="field" id="fld-cpf">
+            <label>CPF</label>
+            <input id="in-cpf" type="text" placeholder="000.000.000-00" inputmode="numeric">
+            <div class="field-msg">CPF inválido. Confira os números.</div>
+        </div>
 
-    <label class="f" for="entrada">Dinheiro ou FGTS para entrada (opcional)</label>
-    <input id="entrada" type="text" inputmode="numeric" placeholder="ex.: 10.000">
+        <button class="btn" onclick="goToDocs()">Continuar →</button>
 
-    <label class="f">Cheque Moradia</label>
-    <div class="chips" id="chq">
-      <label><input type="radio" name="cheque" value="tem"><span>Tem</span></label>
-      <label><input type="radio" name="cheque" value="pendente"><span>Pendente</span></label>
-      <label><input type="radio" name="cheque" value="nao" checked><span>Não elegível</span></label>
+        <div class="ou">ou</div>
+        <button class="btn btn-ghost" onclick="emBranco()">Gerar em branco</button>
+        <p class="hint-branco">Sem nome e sem CPF: o PDF sai com os campos vazios para preencher à mão.</p>
     </div>
 
-    <h2 style="margin-top:22px">2. Preferências</h2>
-    <label class="f">Região de Uberlândia</label>
-    <div class="chips" id="zonas">
-      <label><input type="checkbox" value="Sul"><span>Zona Sul</span></label>
-      <label><input type="checkbox" value="Leste"><span>Zona Leste</span></label>
-      <label><input type="checkbox" value="Oeste"><span>Zona Oeste</span></label>
-      <label><input type="checkbox" value="Norte"><span>Zona Norte</span></label>
-    </div>
-    <label class="f">Tipo de imóvel</label>
-    <div class="chips" id="tipo">
-      <label><input type="radio" name="tipo" value="" checked><span>Tanto faz</span></label>
-      <label><input type="radio" name="tipo" value="apto"><span>Apartamento</span></label>
-      <label><input type="radio" name="tipo" value="casa"><span>Casa</span></label>
-    </div>
-    <label class="f" for="prazo">Quer mudar até</label>
-    <select id="prazo">
-      <option value="">Tanto faz</option>
-      <option value="202712">Fim de 2027</option>
-      <option value="202806">Meio de 2028</option>
-      <option value="202812">Fim de 2028</option>
-    </select>
-    <label class="f">Faz questão de</label>
-    <label class="tg"><input type="checkbox" id="pFiador"> Não precisar de fiador</label>
-    <label class="tg"><input type="checkbox" id="pLazer"> Lazer completo</label>
-    <label class="tg"><input type="checkbox" id="pSacada"> Sacada</label>
-    <label class="tg"><input type="checkbox" id="pSuite"> Opção com suíte</label>
-    <label class="tg"><input type="checkbox" id="pDoc"> Documentação grátis</label>
-    <label class="tg"><input type="checkbox" id="pMaior"> Mais espaço (45 m² ou mais)</label>
-  </form>
+    <!-- ── STEP 2 · Escolha do documento ── -->
+    <div class="card hidden" id="card-docs">
+        <button class="btn btn-back" onclick="show('card-base')">← Editar dados</button>
+        <div class="card-step"><span class="num">2</span> Documento</div>
+        <h2 class="card-h">Qual documento gerar?</h2>
 
-  <section>
-    <div class="resumo" id="resumo">
-      <b>Comece digitando a renda do cliente.</b>
-      <div style="opacity:.85;font-size:14px;margin-top:4px">A conta usa a tabela do Minha Casa Minha Vida (04/2026, imóvel na planta, Uberlândia), a mesma do meu simulador.</div>
+        <div class="client-chip">
+            <span class="ci">👤</span>
+            <div>
+                <div class="cn" id="chip-nome"></div>
+                <div class="cc" id="chip-cpf"></div>
+            </div>
+        </div>
+
+        <div class="doc-opts">
+            <button class="doc-opt" onclick="genPesquisa()">
+                <span class="ico">📋</span>
+                <span class="txt">
+                    <span class="t-title">Pesquisa Cadastral</span>
+                    <span class="t-sub">Autorização CAIXA (SCR/BACEN)</span>
+                </span>
+                <span class="arrow">↓</span>
+            </button>
+            <button class="doc-opt" onclick="genCarta()">
+                <span class="ico">✉️</span>
+                <span class="txt">
+                    <span class="t-title">Carta de Cancelamento</span>
+                    <span class="t-sub">Cancela avaliações e propostas</span>
+                </span>
+                <span class="arrow">↓</span>
+            </button>
+            <button class="doc-opt" onclick="show('card-fcr')">
+                <span class="ico">💰</span>
+                <span class="txt">
+                    <span class="t-title">Ficha de Renda Informal</span>
+                    <span class="t-sub">FCR: pede informações extras</span>
+                </span>
+                <span class="arrow">→</span>
+            </button>
+        </div>
     </div>
-    <div class="tabs" id="tabs" hidden>
-      <button type="button" data-v="cabe" class="on">Cabem na renda</button>
-      <button type="button" data-v="todos">Todos</button>
+
+    <!-- ── STEP 3 · FCR extras ── -->
+    <div class="card hidden" id="card-fcr">
+        <button class="btn btn-back" onclick="show('card-docs')">← Escolher outro documento</button>
+        <div class="card-step"><span class="num">3</span> Ficha de Renda Informal</div>
+        <h2 class="card-h">Dados de renda</h2>
+        <p class="card-desc" id="fcr-desc">Complete as informações profissionais e de renda do cliente.</p>
+
+        <div class="field">
+            <label>Telefone</label>
+            <input id="in-tel" type="tel" placeholder="(00) 00000-0000" inputmode="numeric">
+        </div>
+        <div class="field" id="fld-prof">
+            <label>Profissão</label>
+            <input id="in-prof" type="text" placeholder="Ex: Fazendeiro">
+            <div class="field-msg">Informe a profissão.</div>
+        </div>
+        <div class="field">
+            <label>Data de início da renda</label>
+            <input id="in-inicio" type="date">
+        </div>
+        <div class="row2">
+            <div class="field" id="fld-valor">
+                <label>Valor da renda</label>
+                <input id="in-valor" type="text" placeholder="R$ 0,00" inputmode="numeric">
+                <div class="field-msg">Informe o valor.</div>
+            </div>
+            <div class="field">
+                <label>Forma de recebimento</label>
+                <select id="in-forma">
+                    <option value="">Em branco</option>
+                    <option value="PIX">PIX</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Transferência bancária">Transferência bancária</option>
+                    <option value="Cheque">Cheque</option>
+                    <option value="Cartão">Cartão</option>
+                    <option value="Outro">Outro</option>
+                </select>
+            </div>
+        </div>
+        <div class="field">
+            <label>Descrição da atividade</label>
+            <textarea id="in-desc" placeholder="Descreva o trabalho / origem da renda" maxlength="400"></textarea>
+        </div>
+
+        <button class="btn" onclick="genFCR()">Gerar Ficha de Renda →</button>
     </div>
-    <div id="lista"></div>
-    <p class="aviso">Valores e condições do portfólio do Feirão da Habitação Torrano, sujeitos a alteração e à disponibilidade de unidades. A conta é uma estimativa: o financiamento, o subsídio e a taxa reais só saem na análise de crédito da Caixa, e não há garantia de aprovação. Datas de entrega são previsões das construtoras e podem mudar. Para uma simulação completa, use <a href="https://simulador.marcotulio.pro/" target="_blank" rel="noopener">simulador.marcotulio.pro</a>.</p>
-  </section>
+
+    <!-- ── SUCCESS ── -->
+    <div class="card hidden" id="card-done">
+        <div class="success-ico">✅</div>
+        <h2 class="success-h">Documento <em>gerado!</em></h2>
+        <p class="success-p" id="done-msg">O download começou automaticamente.</p>
+        <div class="success-actions">
+            <button class="btn" onclick="show('card-docs')">Gerar outro documento</button>
+            <button class="btn btn-ghost" onclick="novoCliente()">Novo cliente</button>
+        </div>
+    </div>
+
+    <p class="foot">Minha Casa Minha Vida PRO · Marco Túlio</p>
 </div>
-</main>
 
-<footer>
-  <img src="img/logo-torrano.svg" alt="Torrano Negócios Imobiliários">
-  Torrano Negócios Imobiliários · CRECI PJ/MG 7469 · Rua Benjamin Constant, 56, Uberlândia
-</footer>
-
-<script src="tabela-mcmv.js"></script>
+<script src="assets/pdf-lib.min.js"></script>
+<script src="assets/pesquisa-cadastral-template.js"></script>
 <script>
-// Portfólio Feirão da Habitação Torrano. aprov = valor que precisa ser aprovado no banco.
-// entrega: AAAAMM previsto pela construtora (semestre vira o último mês dele).
-const IMOVEIS = [
- {c:'Barbosa Amorim',n:'Loft 1',b:'',z:'',tipo:'apto',cheque:false,tip:'1 quarto',m:'36 m²',m2:36,lazer:'Básico',lc:false,ent:'Segundo semestre de 2027',e:202712,preco:175000,aprov:140000,mens:'36',parc:'R$ 1.000',fiador:true,doc:'Doc grátis',dg:true,sac:false,sui:false},
- {c:'Primeiro Lar',n:'Horizon',b:'',z:'',tipo:'apto',cheque:true,tip:'2 quartos com sacada',m:'45 m²',m2:45,lazer:'Completo',lc:true,ent:'Dez/29',e:202912,preco:224000,aprov:160000,mens:'72',parc:'R$ 700',fiador:true,doc:'Doc grátis, produto pago',dg:true,sac:true,sui:false},
- {c:'Petra',n:'Villa Castelli',b:'Chácaras Tubalina',z:'Oeste',tipo:'apto',cheque:true,tip:'Bloco, 4 andares',m:'45 m²',m2:45,lazer:'Completo',lc:true,ent:'Out/28',e:202810,preco:226000,aprov:160000,mens:'72',parc:'R$ 762',fiador:true,doc:'Doc parcelado',dg:false,sac:false,sui:false},
- {c:'Realiza',n:'Prime Clube II',b:'Granja Marileuza',z:'Leste',tipo:'apto',cheque:true,tip:'Bloco térreo +3, 2 quartos',m:'40 m²',m2:40,lazer:'Completo',lc:true,ent:'Dez/28',e:202812,preco:227900,aprov:160000,mens:'72',parc:'R$ 760',fiador:true,doc:'Doc grátis, produto grátis',dg:true,sac:false,sui:false},
- {c:'MRV',n:'Trilhas dos Rios',b:'Jardim Holanda',z:'Oeste',tipo:'apto',cheque:true,tip:'Bloco, 4 andares, 2 quartos',m:'42 m²',m2:42,lazer:'Completo (menos piscina)',lc:false,ent:'Dez/27',e:202712,preco:228000,aprov:163000,mens:'72',parc:'R$ 800',fiador:false,doc:'Doc grátis, produto grátis',dg:true,sac:false,sui:false},
- {c:'Tecnova',n:'Park Bélgica',b:'Morumbi',z:'Leste',tipo:'apto',cheque:true,tip:'Torre única, 2 quartos',m:'45 m²',m2:45,lazer:'Área gourmet',lc:false,ent:'Dez/29',e:202912,preco:225000,aprov:163000,mens:'70',parc:'R$ 1.000',fiador:true,doc:'Doc grátis, produto grátis',dg:true,sac:false,sui:false},
- {c:'INC',n:'Jardim do Sol',b:'Novo Mundo',z:'Leste',tipo:'apto',cheque:true,tip:'2 quartos',m:'39 m²',m2:39,lazer:'Completo',lc:true,ent:'Mai/29',e:202905,preco:225000,aprov:165000,mens:'120',parc:'R$ 500',fiador:true,doc:'Doc grátis',dg:true,sac:false,sui:false},
- {c:'Vitta',n:'Jardim Sul',b:'Shopping Park',z:'Sul',tipo:'apto',cheque:true,tip:'Bloco térreo +3, 2 quartos',m:'40 m²',m2:40,lazer:'Completo',lc:true,ent:'Jun/28',e:202806,preco:228000,aprov:165000,mens:'72',parc:'R$ 740',fiador:true,doc:'Doc grátis, produto pago',dg:true,sac:false,sui:false},
- {c:'HLTS',n:'Arbi',b:'Shopping Park',z:'Sul',tipo:'apto',cheque:true,tip:'2 quartos, sacada, com e sem suíte',m:'47 a 50 m²',m2:47,lazer:'Completo',lc:true,ent:'Mar/28',e:202803,preco:240000,aprov:170000,mens:'60',parc:'Pré R$ 1.200, pós R$ 850',fiador:true,doc:'Doc grátis, produto grátis',dg:true,sac:true,sui:true},
- {c:'HLTS',n:'Oásis',b:'Chácaras Tubalina',z:'Oeste',tipo:'apto',cheque:true,tip:'2 quartos com sacada',m:'47 m²',m2:47,lazer:'Completo',lc:true,ent:'Nov/28',e:202811,preco:242000,aprov:170000,mens:'60',parc:'Pré R$ 1.200, pós R$ 850',fiador:true,doc:'Doc grátis, produto grátis',dg:true,sac:true,sui:false},
- {c:'MOR',n:'Jardim Mansour',b:'Mansour',z:'Oeste',tipo:'apto',cheque:true,tip:'Torre, sacada e suíte',m:'47 e 51 m²',m2:47,lazer:'Completo',lc:true,ent:'Jul/28',e:202807,preco:230000,aprov:170000,mens:'72',parc:'R$ 682',fiador:true,doc:'Doc grátis, produto grátis',dg:true,sac:true,sui:true},
- {c:'VIC',n:'Gran Vic',b:'Shopping Park',z:'Sul',tipo:'apto',cheque:true,tip:'Torre 15 andares com sacada',m:'37 e 39 m²',m2:37,lazer:'Completo',lc:true,ent:'Nov/29',e:202911,preco:217000,aprov:170000,mens:'72',parc:'R$ 550',fiador:false,doc:'Doc grátis, produto pago',dg:true,sac:true,sui:false},
- {c:'Tecnova',n:'Park Holanda',b:'Jardim Holanda',z:'Oeste',tipo:'apto',cheque:true,tip:'Torre com sacada, com e sem suíte',m:'47 e 55 m²',m2:47,lazer:'Completo sem piscina',lc:false,ent:'Primeiro semestre de 2028',e:202806,preco:227000,aprov:170000,mens:'60',parc:'R$ 970',fiador:true,doc:'Doc grátis, produto pago',dg:true,sac:true,sui:true},
- {c:'MRV',n:'Los Cabos',b:'Chácaras Tubalina',z:'Oeste',tipo:'apto',cheque:true,tip:'Torre, com e sem sacada',m:'43 m²',m2:43,lazer:'Completo',lc:true,ent:'Nov/28',e:202811,preco:240000,aprov:180000,mens:'60',parc:'R$ 900',fiador:false,doc:'Doc grátis, produto grátis',dg:true,sac:true,sui:false},
- {c:'Rummo',n:'Solis',b:'Morumbi',z:'Leste',tipo:'apto',cheque:true,tip:'Torre 11 andares, sacada e suíte',m:'60 m²',m2:60,lazer:'Completo',lc:true,ent:'Segundo semestre de 2028',e:202812,preco:260000,aprov:180000,mens:'196',parc:'Pré chaves R$ 1.000, pós chaves R$ 453',fiador:false,doc:'Doc grátis, produto grátis',dg:true,sac:true,sui:true},
- {c:'Tecnova',n:'Casas Morumbi',b:'Morumbi',z:'Leste',tipo:'casa',cheque:false,tip:'Casa geminada',m:'43 m² construídos, 83 m² de área',m2:43,lazer:'Sem lazer',lc:false,ent:'Ago/27',e:202708,preco:229000,aprov:183000,mens:'R$ 6 mil de sinal + 48x',parc:'R$ 1.053',fiador:true,doc:'Doc grátis, taxas Caixa pagas',dg:true,sac:false,sui:false},
- {c:'MRV',n:'Soul',b:'Jardim Sul',z:'Sul',tipo:'apto',cheque:true,tip:'Torre com sacada, com e sem suíte',m:'45 m²',m2:45,lazer:'Completo',lc:true,ent:'Mar/28',e:202803,preco:260000,aprov:190000,mens:'60',parc:'R$ 900',fiador:false,doc:'Doc grátis, produto grátis',dg:true,sac:true,sui:true},
- {c:'MRV',n:'Trilhas do Horizonte',b:'Jardim Patrícia',z:'Oeste',tipo:'apto',cheque:false,tip:'Torre, 2 quartos com sacada e suíte',m:'44 e 48 m²',m2:44,lazer:'Completo',lc:true,ent:'Dez/27',e:202712,preco:244000,aprov:194000,mens:'48',parc:'R$ 1.080',fiador:false,doc:'Doc grátis, produto grátis',dg:true,sac:true,sui:true},
- {c:'Vitta',n:'Matiz',b:'Industrial',z:'Norte',tipo:'apto',cheque:true,tip:'Torre 16 andares, 2 quartos',m:'43 m²',m2:43,lazer:'Completo',lc:true,ent:'Jul/27',e:202707,preco:255000,aprov:195000,mens:'72',parc:'R$ 800',fiador:true,doc:'Doc grátis, produto pago',dg:true,sac:false,sui:false},
- {c:'Pacaembu',n:'Sabará Residence',b:'Zona Sul',z:'Sul',tipo:'casa',cheque:true,tip:'Casa em condomínio, 2 quartos',m:'45 m² de casa, 126 m² de terreno',m2:45,lazer:'Completo',lc:true,ent:'Jun/28',e:202806,preco:250000,aprov:196000,mens:'60',parc:'Sinal R$ 1.500 + pré R$ 1.200, pós R$ 500',fiador:true,doc:'Doc grátis, produto grátis',dg:true,sac:false,sui:false},
-];
-const CHEQUE = 10000;
-const $ = id => document.getElementById(id);
-const num = s => parseInt(String(s||'').replace(/\D/g,''),10) || 0;
-const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
-let aba = 'cabe';
+const { PDFDocument, StandardFonts, rgb } = PDFLib;
 
-function linhaTabela(renda, cotista, dep){
-  let t;
-  if (renda >= 10000) t = TABELA.classe_media;
-  else t = TABELA[(cotista?'cotista':'nao_cotista') + (dep?'_com_dep':'_sem_dep')];
-  let l = t[0];
-  for (const it of t){ if (it.r <= renda) l = it; else break; }
-  return l;
-}
-function ajustePrazo(l, ano){
-  if (!ano || ano < 1940) return {f:l.f, prazo:420};
-  const prazo = Math.min(420, 962 - (new Date().getFullYear() - ano) * 12);
-  if (prazo <= 0) return {f:0, prazo:0};
-  if (prazo >= 420) return {f:l.f, prazo:420};
-  const i = Math.pow(1 + l.t/100, 1/12) - 1;
-  const fat = n => (1 - Math.pow(1+i, -n)) / i;
-  return {f: l.f * fat(prazo) / fat(420), prazo};
-}
-function txt(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]); }
+const NAVY   = rgb(0.055, 0.133, 0.290);
+const ORANGE = rgb(0.909, 0.365, 0.039);
 
-function prefs(){
-  return {
-    zonas:[...document.querySelectorAll('#zonas input:checked')].map(i=>i.value),
-    tipo:document.querySelector('input[name=tipo]:checked').value,
-    prazo:num($('prazo').value),
-    fiador:$('pFiador').checked, lazer:$('pLazer').checked, sacada:$('pSacada').checked,
-    suite:$('pSuite').checked, doc:$('pDoc').checked, maior:$('pMaior').checked,
-    cheque:document.querySelector('input[name=cheque]:checked').value
-  };
-}
-function avaliaPrefs(im, p){
-  const r = [];
-  if (p.zonas.length) r.push([p.zonas.includes(im.z), im.z ? 'Zona '+im.z : 'Região a confirmar']);
-  if (p.tipo) r.push([im.tipo===p.tipo, im.tipo==='casa'?'Casa':'Apartamento']);
-  if (p.prazo) r.push([im.e <= p.prazo, 'Entrega prevista '+im.ent]);
-  if (p.fiador) r.push([!im.fiador, im.fiador?'Precisa de fiador':'Sem fiador']);
-  if (p.lazer) r.push([im.lc, 'Lazer: '+im.lazer]);
-  if (p.sacada) r.push([im.sac, im.sac?'Sacada':'Sem sacada']);
-  if (p.suite) r.push([im.sui, im.sui?'Tem suíte':'Sem suíte']);
-  if (p.doc) r.push([im.dg, im.doc]);
-  if (p.maior) r.push([im.m2>=45, im.m]);
-  if (p.cheque!=='nao') r.push([im.cheque, im.cheque?'Aceita Cheque Moradia':'Não aceita Cheque Moradia']);
-  return r;
+const cliente = { nome: '', cpf: '', branco: false };
+const FCR_DESC = 'Complete as informações profissionais e de renda do cliente.';
+const FCR_DESC_BRANCO = 'Preencha só o que quiser. O que ficar vazio sai em branco no PDF, para preencher à mão.';
+
+/* ─────────── Navegação ─────────── */
+function show(id) {
+    document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function render(){
-  const renda = num($('renda').value);
-  const lista = $('lista');
-  if (renda < 1000){
-    $('tabs').hidden = true;
-    lista.innerHTML = '<div class="empty">Digite a renda para ver as opções.</div>';
-    return;
-  }
-  const cot = $('cotista').checked, dep = $('dep').checked;
-  const l = linhaTabela(renda, cot, dep);
-  const aj = ajustePrazo(l, num($('ano').value));
-  const fin = aj.f, sub = renda >= 10000 ? 0 : l.s;
-  const entrada = num($('entrada').value);
-  const p = prefs();
-  const teto = renda <= 4000 ? 260000 : 400000;
+function goToDocs() {
+    const nome = document.getElementById('in-nome').value.trim().replace(/\s+/g, ' ');
+    const cpfRaw = document.getElementById('in-cpf').value.replace(/\D/g, '');
+    let ok = true;
+    if (nome.length < 3 || !nome.includes(' ')) { setErr('fld-nome', true); ok = false; } else setErr('fld-nome', false);
+    if (!validaCPF(cpfRaw)) { setErr('fld-cpf', true); ok = false; } else setErr('fld-cpf', false);
+    if (!ok) return;
 
-  $('resumo').innerHTML = `
-    <b>Renda de ${brl(renda)}</b>
-    <div class="k">
-      <div><small>Financiamento estimado</small><b>${brl(fin)}</b></div>
-      <div><small>Subsídio estimado</small><b>${brl(sub)}</b></div>
-      <div><small>Financiamento + subsídio</small><b>${brl(fin+sub)}</b></div>
-      <div><small>Parcela do banco aprox.</small><b>${brl(l.p)}</b></div>
-      <div><small>Taxa de referência</small><b>${String(l.t).replace('.',',')}% a.a.</b></div>
-    </div>
-    <div style="font-size:12px;opacity:.8;margin-top:8px">Prazo considerado: ${aj.prazo} meses${aj.prazo<420?' (limitado pela idade)':''}. Teto do imóvel nessa renda: ${brl(teto)}.</div>`;
-
-  const res = IMOVEIS.map(im => {
-    const ch = p.cheque==='tem' && im.cheque ? CHEQUE : 0;
-    const chPend = p.cheque==='pendente' && im.cheque;
-    // financiamento + subsídio + entrada + cheque precisam cobrir o preço;
-    // o banco precisa aprovar pelo menos o valor indicado pela construtora.
-    // O subsídio entra como entrada: financiamento + subsídio precisam cobrir a aprovação.
-    const folgaAprov = fin + sub - im.aprov;
-    const recursos = fin + sub + entrada + ch;
-    const falta = Math.max(0, im.preco - recursos);
-    let st;
-    if (im.preco > teto) st = 'no';
-    else if (folgaAprov >= 0) st = 'ok';
-    else if (folgaAprov >= -15000) st = 'warn';
-    else st = 'no';
-    const pr = avaliaPrefs(im, p);
-    const hits = pr.filter(x=>x[0]).length;
-    // Entre os que cabem, o produto de maior valor vem primeiro (quanto maior a aprovação, mais opções no topo).
-    const score = st==='ok' ? 1000 + (pr.length? hits/pr.length*300 : 0) + im.aprov/1000
-      : (st==='warn'?500:0) + (pr.length? hits/pr.length*300 : 0) + folgaAprov/1000;
-    return {im, st, folgaAprov, falta, ch, chPend, pr, hits, score, cobre: Math.min(100, (fin+sub)/im.aprov*100)};
-  }).sort((a,b)=>b.score-a.score || b.im.preco-a.im.preco);
-
-  const nOk = res.filter(r=>r.st!=='no').length;
-  $('tabs').hidden = false;
-  [...$('tabs').children].forEach(b => {
-    b.classList.toggle('on', b.dataset.v===aba);
-    if (b.dataset.v==='cabe') b.textContent = `Cabem ou quase (${nOk})`;
-    if (b.dataset.v==='todos') b.textContent = `Todos (${res.length})`;
-  });
-  const mostra = aba==='cabe' ? res.filter(r=>r.st!=='no') : res;
-  if (!mostra.length){
-    lista.innerHTML = `<div class="panel empty">Com essa renda, nenhum empreendimento do Feirão fecha só no financiamento. Com renda maior compondo (cônjuge, familiar) ou entrada, a conta muda.</div>`;
-    return;
-  }
-  lista.innerHTML = mostra.map((r,i) => card(r, i===0 && r.st!=='no', renda)).join('');
+    cliente.nome = nome;
+    cliente.cpf  = formatCPF(cpfRaw);
+    cliente.branco = false;
+    document.getElementById('fcr-desc').textContent = FCR_DESC;
+    if (document.getElementById('in-forma').value === '') document.getElementById('in-forma').value = 'PIX';
+    document.getElementById('chip-nome').textContent = cliente.nome;
+    document.getElementById('chip-cpf').textContent  = 'CPF ' + cliente.cpf;
+    show('card-docs');
 }
 
-function card(r, top, renda){
-  const im = r.im;
-  const badge = r.st==='ok' ? '<span class="badge b-ok">Cabe na aprovação</span>'
-    : r.st==='warn' ? `<span class="badge b-warn">Quase: faltam ${brl(-r.folgaAprov)} de aprovação</span>`
-    : '<span class="badge b-no">Fora da renda hoje</span>';
-  const pr = r.pr.length ? `<div class="prefs">${r.pr.map(x=>`<span class="${x[0]?'y':'n'}">${x[0]?'✓':'✗'} ${txt(x[1])}</span>`).join('')}</div>` : '';
-  return `<article class="card${top?' top1':''}">
-    ${top?'<div class="ribbon">Opção mais indicada para o perfil</div>':''}
-    <div class="ch"><div><div class="cons">${txt(im.c)}</div><h3>${txt(im.n)}${im.b?' · '+txt(im.b):''}</h3></div>${badge}</div>
-    <div class="bar" title="Quanto financiamento + subsídio cobrem da aprovação necessária"><i style="width:${r.cobre.toFixed(0)}%;background:${r.st==='ok'?'var(--ok)':r.st==='warn'?'#e0a100':'var(--no)'}"></i></div>
-    <div class="facts">
-      <div><small>Preço</small><b>${brl(im.preco)}</b></div>
-      <div><small>Aprovação necessária</small>${brl(im.aprov)}${im.cheque?' + Cheque':''}</div>
-      <div><small>Tipologia</small>${txt(im.tip)}</div>
-      <div><small>Metragem</small>${txt(im.m)}</div>
-      <div><small>Lazer</small>${txt(im.lazer)}</div>
-      <div><small>Entrega prevista</small>${txt(im.ent)}</div>
-      <div><small>Mensais com a construtora</small>${txt(im.mens)} · ${txt(im.parc)}</div>
-      <div><small>Fiador</small>${im.fiador?'Precisa':'Não precisa'}</div>
-    </div>
-    ${pr}
-    <details class="more"><summary>Ver a conta</summary>
-      Financiamento + subsídio estimados ${brl(im.aprov + r.folgaAprov)} contra ${brl(im.aprov)} de aprovação necessária (${r.folgaAprov>=0?'sobram':'faltam'} ${brl(Math.abs(r.folgaAprov))}).
-      ${r.ch?'Cheque Moradia de '+brl(r.ch)+' considerado. ':''}${r.chPend?'Cheque Moradia pendente: se sair, entram mais '+brl(CHEQUE)+'. ':''}
-      ${r.falta>0?'Somando entrada e cheque, ainda ficam '+brl(r.falta)+' para negociar com a construtora (sinal e mensais).':'Entrada e cheque cobrem a diferença até o preço.'}
-      Documentação: ${txt(im.doc)}.
-    </details>
-  </article>`;
+/* Documento em branco: sem nome e sem CPF, para preencher à mão */
+function emBranco() {
+    cliente.nome = ''; cliente.cpf = ''; cliente.branco = true;
+    ['fld-nome','fld-cpf','fld-prof','fld-valor'].forEach(id => setErr(id, false));
+    document.getElementById('chip-nome').textContent = 'Documento em branco';
+    document.getElementById('chip-cpf').textContent  = 'Nome e CPF para preencher à mão';
+    document.getElementById('fcr-desc').textContent = FCR_DESC_BRANCO;
+    document.getElementById('in-forma').value = '';
+    show('card-docs');
+}
+function nomeArquivo() { return cliente.branco ? 'EM_BRANCO' : slug(cliente.nome); }
+const LINHA_NOME = '______________________________________________';
+const LINHA_CPF  = '____________________';
+
+function novoCliente() {
+    cliente.nome = ''; cliente.cpf = ''; cliente.branco = false;
+    document.getElementById('fcr-desc').textContent = FCR_DESC;
+    document.getElementById('in-forma').value = 'PIX';
+    ['in-nome','in-cpf','in-tel','in-prof','in-inicio','in-valor','in-desc'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+    });
+    ['fld-nome','fld-cpf','fld-prof','fld-valor'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.classList.remove('err');
+    });
+    show('card-base');
+    document.getElementById('in-nome').focus();
 }
 
-$('renda').addEventListener('input', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('pt-BR') : ''; render(); });
-$('entrada').addEventListener('input', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('pt-BR') : ''; render(); });
-$('form').addEventListener('change', render);
-$('ano').addEventListener('input', render);
-$('tabs').addEventListener('click', e => { if (e.target.dataset.v){ aba = e.target.dataset.v; render(); } });
-render();
+function setErr(id, on) { document.getElementById(id).classList.toggle('err', on); }
+
+/* ─────────── Utilidades ─────────── */
+function validaCPF(cpf) {
+    if (!/^\d{11}$/.test(cpf)) return false;
+    if (/^(\d)\1{10}$/.test(cpf)) return false;
+    let s = 0;
+    for (let i = 0; i < 9; i++) s += parseInt(cpf[i]) * (10 - i);
+    let d1 = (s * 10) % 11; if (d1 === 10) d1 = 0;
+    if (d1 !== parseInt(cpf[9])) return false;
+    s = 0;
+    for (let i = 0; i < 10; i++) s += parseInt(cpf[i]) * (11 - i);
+    let d2 = (s * 10) % 11; if (d2 === 10) d2 = 0;
+    return d2 === parseInt(cpf[10]);
+}
+function formatCPF(d) { return d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4'); }
+
+function hoje() {
+    const t = new Date();
+    const dd = String(t.getDate()).padStart(2, '0');
+    const mm = String(t.getMonth() + 1).padStart(2, '0');
+    return `${dd}/${mm}/${t.getFullYear()}`;
+}
+function isoParaBR(iso) {
+    if (!iso) return '';
+    const parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    const [y, m, d] = parts;
+    return `${d}/${m}/${y}`;
+}
+
+function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+}
+function slug(txt) {
+    return txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+              .replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toUpperCase();
+}
+function baixar(bytes, filename) {
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function wrapText(text, font, size, maxWidth) {
+    const lines = [];
+    for (const raw of String(text).split('\n')) {
+        const words = raw.split(/\s+/); let line = '';
+        for (const w of words) {
+            const test = line ? line + ' ' + w : w;
+            if (font.widthOfTextAtSize(test, size) > maxWidth && line) { lines.push(line); line = w; }
+            else line = test;
+        }
+        lines.push(line);
+    }
+    return lines;
+}
+function concluido(msg) {
+    document.getElementById('done-msg').textContent = msg;
+    show('card-done');
+}
+
+/* ─────────── 1 · Pesquisa Cadastral (template CAIXA) ─────────── */
+async function genPesquisa() {
+    if (!window.PESQUISA_CADASTRAL_TEMPLATE_B64) {
+        alert('Erro: o modelo de Pesquisa Cadastral não foi carregado. Verifique se o arquivo assets/pesquisa-cadastral-template.js está presente.');
+        return;
+    }
+    const bytes = b64ToBytes(window.PESQUISA_CADASTRAL_TEMPLATE_B64);
+    const doc = await PDFDocument.load(bytes);
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const page = doc.getPage(0);
+    if (!cliente.branco) {
+        page.drawText(cliente.nome, { x: 48, y: 378, size: 11, font, color: rgb(0, 0, 0) });
+        page.drawText(cliente.cpf,  { x: 282, y: 378, size: 11, font, color: rgb(0, 0, 0) });
+    }
+    // Local/Data (preenchido automaticamente): "Uberlândia, DD de mês de AAAA"
+    const t = new Date();
+    const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    page.drawText('Uberlândia', { x: 464, y: 463, size: 9, font, color: rgb(0, 0, 0) });
+    page.drawText(String(t.getDate()).padStart(2, '0'), { x: 664, y: 463, size: 9, font, color: rgb(0, 0, 0) });
+    page.drawText(meses[t.getMonth()], { x: 703, y: 463, size: 9, font, color: rgb(0, 0, 0) });
+    page.drawText(String(t.getFullYear()), { x: 776, y: 463, size: 9, font, color: rgb(0, 0, 0) });
+    const out = await doc.save();
+    baixar(out, `Pesquisa_Cadastral_${nomeArquivo()}.pdf`);
+    concluido(cliente.branco
+        ? 'Autorização de Pesquisa Cadastral gerada em branco, com data preenchida. O cliente preenche nome e CPF à mão e assina.'
+        : 'Autorização de Pesquisa Cadastral gerada, com data preenchida. O cliente só precisa assinar.');
+}
+
+/* ─────────── 2 · Carta de Cancelamento ─────────── */
+async function genCarta() {
+    const doc = await PDFDocument.create();
+    const page = doc.addPage([595.28, 841.89]);
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+    const W = page.getWidth(), ML = 70, maxW = W - 140;
+    let y = 780;
+
+    const title = 'CARTA DE CANCELAMENTO';
+    page.drawText(title, { x: (W - bold.widthOfTextAtSize(title, 16)) / 2, y, size: 16, font: bold, color: NAVY });
+    y -= 60;
+    page.drawText(`Uberlândia, ${hoje()}.`, { x: ML, y, size: 11, font });
+    y -= 45;
+
+    const nomeTxt = cliente.branco ? LINHA_NOME : cliente.nome;
+    const cpfTxt  = cliente.branco ? LINHA_CPF : cliente.cpf;
+    const p1 = `Eu, ${nomeTxt}, portador(a) do CPF ${cpfTxt}, solicito o cancelamento de todas as avaliações e propostas:`;
+    for (const l of wrapText(p1, font, 11, maxW)) { page.drawText(l, { x: ML, y, size: 11, font }); y -= 18; }
+    y -= 12;
+
+    for (const label of ['Comerciais', 'Habitacionais', 'Abertura de conta']) {
+        page.drawText(`( X )  ${label}`, { x: ML + 10, y, size: 11, font }); y -= 22;
+    }
+    y -= 12;
+
+    const p2 = 'Realizadas na Caixa Econômica Federal até a presente data em meu nome. Estou ciente que uma nova avaliação poderá não ser aprovada ou ter os valores condicionados.';
+    for (const l of wrapText(p2, font, 11, maxW)) { page.drawText(l, { x: ML, y, size: 11, font }); y -= 18; }
+    y -= 40;
+
+    page.drawText('Atenciosamente,', { x: ML, y, size: 11, font }); y -= 70;
+    if (cliente.branco) {
+        page.drawLine({ start: { x: ML, y: y - 2 }, end: { x: ML + 300, y: y - 2 }, thickness: 0.8, color: rgb(0.3, 0.3, 0.3) }); y -= 16;
+    } else {
+        page.drawText(cliente.nome, { x: ML, y, size: 11, font: bold }); y -= 16;
+    }
+    page.drawText('Nome e assinatura do solicitante', { x: ML, y, size: 9, font, color: rgb(0.4, 0.4, 0.4) });
+
+    baixar(await doc.save(), `Carta_Cancelamento_${nomeArquivo()}.pdf`);
+    concluido(cliente.branco
+        ? 'Carta de Cancelamento gerada em branco. Imprima para o cliente preencher nome e CPF e assinar.'
+        : 'Carta de Cancelamento gerada. Imprima para o cliente assinar.');
+}
+
+/* ─────────── 3 · Ficha de Renda Informal (FCR) ─────────── */
+const DECL = 'Declaro que as informações por mim prestadas sobre renda, faturamento e patrimônio são lícitas; tenho ciência da Lei n° 9.613/98 e suas atualizações, que dispõem sobre os crimes de lavagem ou ocultação de bens, direitos e valores, bem como dos artigos 297, 298 e 299 do Código Penal; e estou ciente de que a falsidade dos dados declarados configura crime previsto na legislação brasileira, passível de responsabilização civil, criminal e administrativa.';
+
+async function genFCR() {
+    const prof = document.getElementById('in-prof').value.trim();
+    const valor = document.getElementById('in-valor').value.trim();
+    let ok = true;
+    if (!prof && !cliente.branco) { setErr('fld-prof', true); ok = false; } else setErr('fld-prof', false);
+    if (!valor && !cliente.branco) { setErr('fld-valor', true); ok = false; } else setErr('fld-valor', false);
+    if (!ok) return;
+
+    const d = {
+        telefone:  document.getElementById('in-tel').value.trim(),
+        profissao: prof,
+        inicio:    isoParaBR(document.getElementById('in-inicio').value),
+        valor:     valor,
+        forma:     document.getElementById('in-forma').value,
+        descricao: document.getElementById('in-desc').value.trim(),
+    };
+
+    const doc = await PDFDocument.create();
+    const page = doc.addPage([595.28, 841.89]);
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+    const W = page.getWidth(), ML = 60, maxW = W - 120;
+    let y = 790;
+
+    const title = 'FICHA DE RENDA INFORMAL';
+    page.drawText(title, { x: (W - bold.widthOfTextAtSize(title, 16)) / 2, y, size: 16, font: bold, color: NAVY });
+    y -= 42;
+
+    function section(t) {
+        page.drawText(t, { x: ML, y, size: 11, font: bold, color: ORANGE }); y -= 6;
+        page.drawLine({ start: { x: ML, y }, end: { x: W - 60, y }, thickness: 0.8, color: rgb(0.85, 0.85, 0.85) });
+        y -= 20;
+    }
+    function field(label, val) {
+        const lw = bold.widthOfTextAtSize(label + ': ', 10.5);
+        page.drawText(label + ': ', { x: ML, y, size: 10.5, font: bold });
+        if (!val) {
+            /* campo vazio: linha para preencher à mão */
+            const linhas = label === 'Descrição' ? 3 : 1;
+            for (let i = 0; i < linhas; i++) {
+                const x0 = i === 0 ? ML + lw : ML;
+                page.drawLine({ start: { x: x0, y: y - 2 }, end: { x: W - 60, y: y - 2 }, thickness: 0.6, color: rgb(0.55, 0.55, 0.55) });
+                y -= 22;
+            }
+            return;
+        }
+        const lines = wrapText(val, font, 10.5, maxW - lw);
+        page.drawText(lines[0], { x: ML + lw, y, size: 10.5, font }); y -= 16;
+        for (let i = 1; i < lines.length; i++) { page.drawText(lines[i], { x: ML + lw, y, size: 10.5, font }); y -= 16; }
+    }
+
+    section('DADOS PESSOAIS');
+    field('Nome', cliente.nome); field('CPF', cliente.cpf); field('Telefone', d.telefone); y -= 8;
+    section('INFORMAÇÕES PROFISSIONAIS');
+    field('Profissão', d.profissao); field('Data de início da renda', d.inicio); y -= 8;
+    section('INFORMAÇÕES DE RENDA');
+    field('Valor da Renda', d.valor); field('Forma de Recebimento', d.forma); field('Descrição', d.descricao); y -= 8;
+    section('DECLARAÇÃO DE CIÊNCIA');
+    for (const l of wrapText(DECL, font, 9.5, maxW)) { page.drawText(l, { x: ML, y, size: 9.5, font, color: rgb(0.2, 0.2, 0.2) }); y -= 14; }
+    y -= 30;
+
+    page.drawText('ASSINATURA', { x: ML, y, size: 11, font: bold, color: ORANGE }); y -= 40;
+    page.drawLine({ start: { x: ML, y }, end: { x: ML + 280, y }, thickness: 0.8, color: rgb(0.3, 0.3, 0.3) }); y -= 15;
+    if (!cliente.branco) page.drawText(cliente.nome, { x: ML, y, size: 10.5, font });
+    else page.drawText('Nome e assinatura', { x: ML, y, size: 9, font, color: rgb(0.4, 0.4, 0.4) });
+    y -= 28;
+    page.drawText(`Data: ${hoje()}`, { x: ML, y, size: 10.5, font });
+
+    baixar(await doc.save(), `Ficha_Renda_Informal_${nomeArquivo()}.pdf`);
+    concluido(cliente.branco
+        ? 'Ficha de Renda Informal gerada. O que ficou vazio sai em branco para preencher à mão.'
+        : 'Ficha de Renda Informal gerada. Imprima para o cliente assinar.');
+}
+
+/* ─────────── Máscaras ─────────── */
+document.getElementById('in-cpf').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').slice(0, 11);
+    v = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    this.value = v;
+});
+document.getElementById('in-tel').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').slice(0, 11);
+    if      (v.length > 10) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+    else if (v.length > 6)  v = `(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`;
+    else if (v.length > 2)  v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+    else if (v.length > 0)  v = `(${v}`;
+    this.value = v;
+});
+document.getElementById('in-valor').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '');
+    if (!v) { this.value = ''; return; }
+    v = (parseInt(v, 10) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    this.value = 'R$ ' + v;
+});
+
+/* Enter avança na etapa 1 */
+document.getElementById('in-cpf').addEventListener('keydown', e => { if (e.key === 'Enter') goToDocs(); });
+document.getElementById('in-nome').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('in-cpf').focus(); });
 </script>
 </body>
 </html>
