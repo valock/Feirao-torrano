@@ -1,0 +1,8 @@
+/videos/*
+  X-Robots-Tag: noindex
+
+/videos/mp4/*
+  Content-Disposition: attachment
+
+/videos/capas/*
+  Content-Disposition: attachment

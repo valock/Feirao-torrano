@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Casa Minha Vida PRO: Vídeos passo a passo</title>
+    <meta name="description" content="Vídeos passo a passo da Torrano para baixar e postar: vídeo, capa e legenda prontos.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#E11D2A">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="icon" type="image/png" href="../assets/icon-512.png">
+    <link rel="apple-touch-icon" href="../assets/icon-512.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --red: #E11D2A; --red-2: #FF3B4E; --red-soft: #FDECEE; --red-soft-2: #FFF5F6;
+            --ink: #1B1D22; --muted: #6E7078; --line: #E4E6EB; --bg: #F4F5F7; --card: #FFFFFF;
+            --zap: #128C3E;
+        }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            min-height: 100vh; font-family: 'Inter', sans-serif; color: var(--ink);
+            background: radial-gradient(120% 60% at 50% -10%, rgba(225,29,42,0.10) 0%, rgba(225,29,42,0) 55%), var(--bg);
+            background-attachment: fixed;
+            padding: clamp(18px, 4vw, 40px) clamp(14px, 4vw, 24px) 72px;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap { width: 100%; max-width: 860px; margin: 0 auto; }
+
+        .logo { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+        .logo .mark {
+            width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--red), var(--red-2));
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(225,29,42,0.3);
+        }
+        .logo span { font-family: 'Montserrat', sans-serif; font-size: 0.92rem; font-weight: 800; }
+        .logo em { color: var(--red); font-style: normal; }
+        .logo-tag {
+            font-size: 0.55rem; font-weight: 800; color: var(--red); border: 1.5px solid var(--red);
+            border-radius: 5px; padding: 2px 6px; font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px;
+        }
+        .menu { display: flex; gap: 8px; margin: 0 0 20px; flex-wrap: wrap; }
+        .menu a {
+            display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px;
+            background: #fff; border: 1.5px solid var(--line); color: var(--ink);
+            font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.8rem; text-decoration: none;
+        }
+        .menu a:hover { border-color: var(--red); color: var(--red); }
+        .menu a.on { background: linear-gradient(135deg, var(--red), var(--red-2)); border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(225,29,42,0.25); }
+
+        .page-title { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 900; letter-spacing: -0.7px; line-height: 1.1; margin-bottom: 6px; }
+        .page-title em { color: var(--red); font-style: normal; }
+        .page-sub { color: var(--muted); font-size: clamp(0.85rem, 3.4vw, 0.95rem); margin-bottom: 18px; line-height: 1.5; max-width: 62ch; }
+
+        .filtros { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+        .filtros button {
+            border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px;
+            padding: 7px 12px; font: 700 0.78rem 'Montserrat', sans-serif; cursor: pointer;
+        }
+        .filtros button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+        .card {
+            background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+            padding: clamp(16px, 4vw, 22px); margin-bottom: 16px; box-shadow: 0 6px 28px rgba(20,22,30,0.06);
+            display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start;
+        }
+        @media (max-width: 600px) {
+            .card { grid-template-columns: minmax(0, 1fr); }
+            .card video { max-width: 240px; justify-self: center; }
+        }
+        .card video { width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; display: block; }
+        .info { display: grid; gap: 12px; min-width: 0; }
+        .tema {
+            display: inline-flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 1.2px;
+        }
+        .tema .num {
+            width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--red-2));
+            color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem;
+        }
+        h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.1rem, 4.4vw, 1.3rem); font-weight: 800; line-height: 1.2; }
+        .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+        .chips span { font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--red-soft); color: var(--red); }
+        .botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: linear-gradient(135deg, var(--red), var(--red-2)); color: #fff; border: none;
+            padding: 12px 16px; border-radius: 12px; font: 800 0.88rem 'Montserrat', sans-serif;
+            cursor: pointer; text-decoration: none; box-shadow: 0 6px 16px rgba(225,29,42,0.28);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
+        .btn-ghost:hover { border-color: var(--red); color: var(--red); background: var(--red-soft-2); }
+        .btn-ok { background: var(--zap); box-shadow: none; }
+        .legenda pre {
+            white-space: pre-wrap; word-break: break-word; font: 400 0.84rem/1.55 'Inter', sans-serif;
+            background: var(--red-soft-2); border: 1px solid var(--red-soft); border-radius: 12px;
+            padding: 12px 14px; max-height: 220px; overflow: auto;
+        }
+        .aviso { font-size: 0.76rem; color: var(--muted); min-height: 1em; }
+
+        .dicas { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+        .dicas h3 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+        .dicas ul { padding-left: 18px; color: var(--muted); font-size: 0.86rem; display: grid; gap: 4px; line-height: 1.5; }
+        .foot { text-align: center; color: #9A9CA3; font-size: 0.72rem; margin-top: 22px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="logo">
+        <span class="mark">🏠</span>
+        <span>Minha Casa <em>Minha Vida</em></span>
+        <span class="logo-tag">PRO</span>
+    </div>
+    <nav class="menu" aria-label="Menu">
+        <a href="../">📄 Documentos</a>
+        <a href="./" class="on">🎬 Vídeos</a>
+        <a href="../feirao/">🏠 Feirão</a>
+    </nav>
+
+    <h1 class="page-title">Vídeos <em>passo a passo</em></h1>
+    <p class="page-sub">Vídeos genéricos da Torrano, sem nome nem telefone de corretor, em 1080x1920. Baixe o vídeo e a capa, copie a legenda e poste no Instagram, no TikTok ou no status do WhatsApp.</p>
+
+    <div class="filtros" id="filtros"></div>
+    <main id="lista"></main>
+
+    <section class="dicas">
+        <h3>Na hora de postar</h3>
+        <ul>
+            <li>Capa: no Reels, toque em "Editar capa" e depois em "Adicionar da galeria", e escolha a capa do vídeo.</li>
+            <li>Legendas automáticas: deixe desligadas. Os vídeos já têm legenda na tela.</li>
+            <li>Localização: Uberlândia, Minas Gerais.</li>
+            <li>No iPhone, se o vídeo abrir em vez de baixar: toque em compartilhar e depois em "Salvar vídeo".</li>
+            <li>Registrato: deixe o remix desligado, porque a narração é de outra pessoa (uso autorizado).</li>
+        </ul>
+    </section>
+
+    <p class="foot">Minha Casa Minha Vida PRO · Torrano Negócios Imobiliários · CRECI PJ/MG 7469</p>
+</div>
+
+<script src="videos.js"></script>
+<script>
+const lista = document.getElementById('lista');
+const filtros = document.getElementById('filtros');
+
+function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+}
+function nomeArquivo(caminho) { return caminho.split('/').pop(); }
+
+VIDEOS.forEach((v, i) => {
+    const card = el('article', { class: 'card', id: 'video-' + v.id, 'data-tema': v.tema });
+    const vid = el('video', { controls: '', playsinline: '', preload: 'none', poster: v.poster, src: v.video });
+    const info = el('div', { class: 'info' });
+
+    const tema = el('div', { class: 'tema' });
+    tema.append(el('span', { class: 'num' }, String(i + 1)), document.createTextNode(v.tema));
+    info.append(tema, el('h2', {}, v.titulo));
+
+    const chips = el('div', { class: 'chips' });
+    chips.append(el('span', {}, v.dur), el('span', {}, v.passos), el('span', {}, '1080x1920'));
+    info.append(chips);
+
+    const botoes = el('div', { class: 'botoes' });
+    botoes.append(
+        el('a', { class: 'btn', href: v.video, download: nomeArquivo(v.video) }, '⬇ Baixar vídeo'),
+        el('a', { class: 'btn btn-ghost', href: v.capa, download: nomeArquivo(v.capa) }, '🖼 Baixar capa')
+    );
+    const copiar = el('button', { class: 'btn btn-ghost', type: 'button' }, '📋 Copiar legenda');
+    botoes.append(copiar);
+    info.append(botoes);
+
+    const leg = el('div', { class: 'legenda' });
+    const pre = el('pre', { tabindex: '0' }, v.legenda);
+    leg.append(pre);
+    const aviso = el('div', { class: 'aviso', role: 'status', 'aria-live': 'polite' });
+    info.append(leg, aviso);
+
+    copiar.addEventListener('click', () => {
+        const ok = () => {
+            copiar.textContent = '✅ Legenda copiada'; copiar.classList.add('btn-ok');
+            setTimeout(() => { copiar.textContent = '📋 Copiar legenda'; copiar.classList.remove('btn-ok'); }, 2200);
+        };
+        const selecionar = () => {
+            const r = document.createRange(); r.selectNodeContents(pre);
+            const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+            aviso.textContent = 'Texto selecionado: toque em Copiar no menu do celular.';
+        };
+        try { navigator.clipboard.writeText(v.legenda).then(ok, selecionar); } catch (e) { selecionar(); }
+    });
+
+    card.append(vid, info);
+    lista.append(card);
+});
+
+/* Filtro por tema */
+const temas = ['Todos', ...new Set(VIDEOS.map(v => v.tema.split(':')[0]))];
+temas.forEach((t, i) => {
+    const b = el('button', { type: 'button', class: i === 0 ? 'on' : '' }, t);
+    b.addEventListener('click', () => {
+        filtros.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+        document.querySelectorAll('#lista .card').forEach(c => {
+            c.style.display = (t === 'Todos' || c.dataset.tema.split(':')[0] === t) ? '' : 'none';
+        });
+    });
+    filtros.append(b);
+});
+</script>
+</body>
+</html>
