@@ -1,0 +1,27 @@
+{
+  "name": "video-colina-living",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vídeo vertical (Remotion) do Colina Living, BTM Construtora, Morada da Colina, Uberlândia — perto da Rota Gourmet e do Praia Clube",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Colina out/colina-living.mp4",
+    "still": "remotion still src/index.ts Colina out/still.png --frame=300",
+    "videos": "bash scripts/preparar_videos.sh",
+    "mapa": "python3 scripts/baixar_mapa.py",
+    "audio": "python3 scripts/gerar_audio.py",
+    "checar": "python3 scripts/checar_quadros.py out/colina-living.mp4"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "maplibre-gl": "5.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}

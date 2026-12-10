@@ -1,0 +1,6 @@
+node_modules/
+out/
+# vídeo de referência de terceiros (não versionar em repositório público)
+referencia/*.mp4
+# áudio: narração (ElevenLabs) e mix gerado (python3 scripts/gerar_audio.py); fora do repositório público
+public/audio/

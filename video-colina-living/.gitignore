@@ -1,0 +1,6 @@
+node_modules/
+out/
+# vídeos da obra já convertidos (pesados; refazer com: npm run videos -- IMG_7819.mov IMG_7820.mov)
+public/video/*.mp4
+# áudio: gravação da narração do Marco e mixes gerados (npm run audio); fora do repositório público
+public/audio/
