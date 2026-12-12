@@ -151,7 +151,14 @@ def zoom_corte(dur, k, foco, punch_ts, longo=False):
         kf = [x for x in kf if not (t - 0.02 < x[0] < t + 1.2)]
         kf += [[t - 0.01, s], [t + 0.18, s + 0.11], [t + 1.1, s + 0.09]]
         kf.sort(key=lambda x: x[0])
-    return [[round(t, 3), round(s, 4), fx, fy] for t, s in kf]
+    # keyframes estritamente crescentes e dentro do corte (o interpolate do Remotion exige)
+    limpo = []
+    for t, s in sorted(kf, key=lambda x: x[0]):
+        t = min(max(t, 0.0), dur)
+        if limpo and t <= limpo[-1][0] + 0.01:
+            continue
+        limpo.append([t, s])
+    return [[round(t, 3), round(s, 4), fx, fy] for t, s in limpo]
 
 
 # ---------------------------------------------------------------- legendas em páginas
