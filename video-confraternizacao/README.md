@@ -7,6 +7,7 @@ Vídeo institucional: não tem nome nem contato de corretor. A cartela final tra
 | Versão | Duração | Para quê |
 |---|---|---|
 | `Reels` | ~1min37 | Instagram Reels, TikTok, Shorts, status do WhatsApp: gancho + melhores falas |
+| `ReelsRapido` | ~45 s | Reels/TikTok só de imagens: cortes no tempo da música, palavras na tela, narração no começo |
 | `Completo` | ~7min32 | Feed, YouTube, arquivo da empresa: todas as falas, sem as pausas longas |
 | `Capa` | 1 quadro | Capa do Reels e miniatura do YouTube/TikTok: foto oficial do grupo + "Somos uma grande família · Feliz 2027!" |
 
@@ -44,6 +45,10 @@ python3 scripts/gerar_audio.py completo --musica trilha.mp3 --narracao narracao.
 # 5. render
 npm run render:reels
 npm run render:completo
+# Reels rápido: roteiro → src/rapido.json, áudio e render
+python3 scripts/montar_rapido.py
+python3 scripts/audio_rapido.py --musica trilha.mp3 --narracao narracao.mp3
+npm run render:rapido
 # 6. capa → out/torrano-confra-2026-capa.jpg
 npm run capa
 ```

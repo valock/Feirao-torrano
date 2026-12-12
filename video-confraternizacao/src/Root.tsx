@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Capa} from './Capa';
+import {RAPIDO, ReelsRapido} from './Rapido';
 import {Video, type VideoProps} from './Video';
 import {FPS, H, VERSOES, W} from './theme';
 
@@ -23,6 +24,15 @@ export const RemotionRoot: React.FC = () => (
       width={W}
       height={H}
       defaultProps={{versao: 'completo', comAudio: true} satisfies VideoProps}
+    />
+    <Composition
+      id="ReelsRapido"
+      component={ReelsRapido}
+      durationInFrames={Math.round(RAPIDO.duracao * FPS)}
+      fps={FPS}
+      width={W}
+      height={H}
+      defaultProps={{comAudio: true}}
     />
     <Composition id="Capa" component={Capa} durationInFrames={1} fps={FPS} width={W} height={H} />
   </>

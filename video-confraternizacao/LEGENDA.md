@@ -24,6 +24,19 @@ Que venha ainda melhor". Suba como capa personalizada no Reels e como miniatura 
 
 Hashtags: use 5 a 8 no TikTok e até 12 no Instagram. Comece pelas locais (#Uberlandia, #ImobiliariaUberlandia).
 
+## Reels rápido (só imagens, ~45 s)
+
+Vídeo rápido pede legenda curta. Poste com alguns dias de diferença do outro Reels, para um não
+competir com o outro.
+
+> 2026 foi assim: equipe campeã, união, fé, parceria e muita gratidão. ❤️
+>
+> Somos uma grande família. Obrigado, 2026. Vambora, 2027! 🚀
+>
+> Torrano Negócios Imobiliários · a imobiliária campeã de todas as construtoras de Uberlândia.
+>
+> #Torrano #Uberlandia #ImobiliariaUberlandia #MinhaCasaMinhaVida #Confraternizacao #Retrospectiva2026 #Feliz2027
+
 ## YouTube (versão Completo)
 
 **Título:** Torrano Negócios Imobiliários | Confraternização 2026: meta superada e os planos para 2027 em Uberlândia
