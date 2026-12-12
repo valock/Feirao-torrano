@@ -7,4 +7,4 @@ public/audio/
 # transcrições brutas do Whisper (geradas por scripts/transcrever.py)
 dados/transcricao/
 __pycache__/
-public/capa/
+public/fotos/

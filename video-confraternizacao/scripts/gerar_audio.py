@@ -86,6 +86,21 @@ def impacto(dur=1.1):
     return y / np.abs(y).max() * 0.8
 
 
+def clique(dur=0.16):
+    """Obturador de câmera: dois estalos curtos de ruído filtrado (abre e fecha) e um baque leve."""
+    n = int(SR * dur)
+    x = np.zeros(n)
+    rng = np.random.default_rng(7)
+    for t0, ms, amp in ((0.0, 9, 1.0), (0.075, 14, 0.7)):
+        k = int(SR * ms / 1000)
+        ruido = np.diff(rng.standard_normal(k + 1))  # mais agudo
+        o = int(t0 * SR)
+        x[o:o + k] += ruido * np.exp(-np.linspace(0, 6, k)) * amp
+    tt = np.arange(n) / SR
+    x += 0.5 * np.sin(2 * np.pi * 95 * tt) * np.exp(-tt * 40)
+    return x / np.abs(x).max()
+
+
 def bip(dur):
     n = max(1, int(round(SR * dur)))
     t = np.arange(n) / SR
@@ -166,6 +181,12 @@ def main():
         pts += [(vt - 0.45, -18), (vt - 0.1, -6), (vt + 0.25, -8), (vt + 0.7, -23)]
     fd, fa = v['final']['de'], v['final']['ate']
     pts += [(fd - 0.5, -14), (fd, 0), (fa - 1.6, -3), (fa, -40)]
+    fotos = v.get('fotos')
+    if fotos:
+        # na foto oficial a trilha (a subida antes do drop) fica em primeiro plano até a cartela
+        fo = fotos['de']
+        pts = [p for p in pts if not (fo - 0.3 < p[0] < fd)]
+        pts += [(fo - 0.3, -23), (fo + 0.12, -6), (fd - 0.15, -4)]
     pts.sort()
     # narração abaixa a trilha
     for nr in som['narracoes']:
@@ -195,6 +216,11 @@ def main():
     for mca in v['marcas']:
         o = int(mca['de'] * SR)
         fx[o:o + len(imp)] += imp[: N - o] * db(-7)
+    if fotos:
+        ck = clique()
+        for tc in (fotos['de'], fotos['troca']):
+            o = int((tc - 0.01) * SR)
+            fx[o:o + len(ck)] += ck[: N - o] * db(-9)
 
     mono = fala + voz + fx
     mix = trilha + mono[:, None]

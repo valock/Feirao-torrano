@@ -41,6 +41,9 @@ export type Versao = {
   legendas: Pagina[];
   graficos: Grafico[];
   final: {de: number; ate: number; linhas: Linha[]};
+  /** "Foto oficial" antes da cartela: a foto posada e, no clique (troca), a comemorando. */
+  fotos?: Fotos;
 };
+export type Fotos = {de: number; ate: number; troca: number; srcs: [string, string]};
 
 export const VERSOES = edicao.versoes as unknown as Record<'reels' | 'completo', Versao>;

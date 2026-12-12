@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {ClipView} from './components/ClipView';
 import {Final} from './components/Final';
+import {FotosView} from './components/FotosView';
 import {GraficoView} from './components/Graficos';
 import {Legendas} from './components/Legendas';
 import {Logo} from './components/Logo';
@@ -44,6 +45,7 @@ export const Video: React.FC<VideoProps> = ({versao, comAudio}) => {
       {v.marcas.map((m, i) => (
         <MarcaView key={`m${i}`} marca={m} />
       ))}
+      {v.fotos && <FotosView f={v.fotos} />}
       <Final final={v.final} />
       <MarcaDagua versao={versao} />
       {v.graficos.map((g, i) => (

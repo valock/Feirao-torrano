@@ -6,9 +6,9 @@ Vídeo institucional: não tem nome nem contato de corretor. A cartela final tra
 
 | Versão | Duração | Para quê |
 |---|---|---|
-| `Reels` | ~1min32 | Instagram Reels, TikTok, Shorts, status do WhatsApp: gancho + melhores falas |
-| `Completo` | ~7min26 | Feed, YouTube, arquivo da empresa: todas as falas, sem as pausas longas |
-| `Capa` | 1 quadro | Capa do Reels e miniatura do YouTube/TikTok: "Somos uma grande família · Feliz 2027!" |
+| `Reels` | ~1min37 | Instagram Reels, TikTok, Shorts, status do WhatsApp: gancho + melhores falas |
+| `Completo` | ~7min32 | Feed, YouTube, arquivo da empresa: todas as falas, sem as pausas longas |
+| `Capa` | 1 quadro | Capa do Reels e miniatura do YouTube/TikTok: foto oficial do grupo + "Somos uma grande família · Feliz 2027!" |
 
 O que tem nos dois:
 
@@ -21,6 +21,8 @@ O que tem nos dois:
 - **narração** (ElevenLabs, voz David): "Torrano, a imobiliária campeã…" na vinheta de marca e a frase inteira
   na cartela final;
 - **trilha** (licenciada) baixa sob as falas, subindo nas vinhetas; a logo final cai no *drop* da música;
+- **foto oficial**: logo depois de "a Torrano é uma grande família, eu amo muito vocês", flash e clique de câmera
+  com a foto posada do grupo, um segundo clique com a foto comemorando ("Feliz 2027!") e a cartela no drop;
 - gráficos: "META DE 2026 +30% → SUPERADA" no gancho, "20 VENDAS ATÉ O DIA 12", etiquetas de capítulo;
 - palavrões: fora do Reels; no Completo, cortados ou com bip (e mascarados na legenda).
 
@@ -30,6 +32,8 @@ O que tem nos dois:
 npm install
 # 1. vídeo-base e fala (os 6 .mov na ordem filmada)
 bash scripts/preparar_videos.sh 3a18ca86….mov c79734d6….mov 7e370d5a….mov 4dcdac5b….mov 4963bac0….mov 54e6ecc2….mov
+# 1b. fotos oficiais do grupo (posada, comemorando) → public/fotos/
+bash scripts/fotos_grupo.sh foto-posada.jpg foto-comemorando.jpg
 # 2. transcrição (pip install faster-whisper)
 python3 scripts/transcrever.py <os 6 .mov> --narracao narracao.mp3
 # 3. edição: cortes, zooms, legendas, gráficos → src/edicao.json
@@ -40,7 +44,7 @@ python3 scripts/gerar_audio.py completo --musica trilha.mp3 --narracao narracao.
 # 5. render
 npm run render:reels
 npm run render:completo
-# 6. capa (tira 3 fotos do vídeo-base para public/capa/ e gera out/torrano-confra-2026-capa.jpg)
+# 6. capa → out/torrano-confra-2026-capa.jpg
 npm run capa
 ```
 
@@ -57,5 +61,5 @@ Detalhes técnicos:
   não aparece. A cartela final é posicionada no drop de 148,60 s;
 - o áudio sai em -14 LUFS e -1,5 dBTP, o padrão de Instagram e TikTok.
 
-Não vão para o repositório: as gravações, o vídeo-base, os áudios, as transcrições brutas e as fotos da capa. Estão no
+Não vão para o repositório: as gravações, o vídeo-base, os áudios, as transcrições brutas e as fotos do grupo. Estão no
 `.gitignore` porque são pesados e particulares.

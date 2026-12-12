@@ -13,7 +13,7 @@
  },
  "versoes": {
   "reels": {
-   "duracao": 91.63,
+   "duracao": 97.03,
    "audio": "audio/mix-reels.wav",
    "clips": [
     {
@@ -602,7 +602,7 @@
     46.5,
     58.16,
     63.29,
-    82.63
+    88.03
    ],
    "legendas": [
     {
@@ -2324,8 +2324,8 @@
     }
    ],
    "final": {
-    "de": 82.63,
-    "ate": 91.63,
+    "de": 88.03,
+    "ate": 97.03,
     "linhas": [
      {
       "t": 1.26,
@@ -2341,6 +2341,15 @@
       "s": "Obrigado, 2026. Vambora, 2027!",
       "destaque": true
      }
+    ]
+   },
+   "fotos": {
+    "de": 82.63,
+    "ate": 88.03,
+    "troca": 85.222,
+    "srcs": [
+     "fotos/grupo-1.jpg",
+     "fotos/grupo-2.jpg"
     ]
    },
    "som": {
@@ -2462,7 +2471,7 @@
       "fim": 2.5
      },
      {
-      "de": 83.08,
+      "de": 88.48,
       "ini": 0.0,
       "fim": 5.84
      }
@@ -2471,7 +2480,7 @@
    }
   },
   "completo": {
-   "duracao": 445.99,
+   "duracao": 452.39,
    "audio": "audio/mix-completo.wav",
    "clips": [
     {
@@ -4513,7 +4522,7 @@
     305.96,
     367.51,
     375.11,
-    436.99
+    443.39
    ],
    "legendas": [
     {
@@ -13291,8 +13300,8 @@
     }
    ],
    "final": {
-    "de": 436.99,
-    "ate": 445.99,
+    "de": 443.39,
+    "ate": 452.39,
     "linhas": [
      {
       "t": 1.26,
@@ -13308,6 +13317,15 @@
       "s": "Obrigado, 2026. Vambora, 2027!",
       "destaque": true
      }
+    ]
+   },
+   "fotos": {
+    "de": 436.99,
+    "ate": 443.39,
+    "troca": 440.062,
+    "srcs": [
+     "fotos/grupo-1.jpg",
+     "fotos/grupo-2.jpg"
     ]
    },
    "som": {
@@ -13715,7 +13733,7 @@
       "fim": 2.5
      },
      {
-      "de": 437.44,
+      "de": 443.84,
       "ini": 0.0,
       "fim": 5.84
      }

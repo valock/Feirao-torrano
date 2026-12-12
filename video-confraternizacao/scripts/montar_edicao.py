@@ -199,6 +199,7 @@ def montar(seq, nome, longo=False):
     t = 0.0
     clips, marcas, vinhetas, graficos, legendas_w, falas, bips, narracoes = [], [], [], [], [], [], [], []
     final = None
+    fotos = None
     nc = 0  # contador de cortes para alternar zoom
     ultimo_era_bloco = False
     for item in seq:
@@ -217,6 +218,15 @@ def montar(seq, nome, longo=False):
                 vinhetas.append(round(t, 3))
             t += dur
             ultimo_era_bloco = True  # a marca também sai com vinheta
+            continue
+        if tipo == 'fotos':
+            # "foto oficial": flash de câmera logo após a última fala, a foto posada e, no 2º
+            # clique, a foto comemorando; a trilha sobe na virada para o drop da cartela
+            dur = item['dur']
+            fotos = {'de': round(t, 3), 'ate': round(t + dur, 3), 'troca': round(t + dur * 0.48, 3),
+                     'srcs': ['fotos/grupo-1.jpg', 'fotos/grupo-2.jpg']}
+            t += dur
+            ultimo_era_bloco = False
             continue
         if tipo == 'final':
             dur = item['dur']
@@ -309,6 +319,7 @@ def montar(seq, nome, longo=False):
         'legendas': paginas,
         'graficos': graficos,
         'final': final,
+        **({'fotos': fotos} if fotos else {}),
         # usado só pelo gerar_audio.py
         'som': {'falas': falas, 'bips': bips, 'narracoes': narracoes, 'drop_final': MUSICA_DROP_FINAL},
     }
@@ -340,6 +351,7 @@ REELS = [
      'graficos': [{'tipo': 'numero', 'de': [5, 'hoje', 7.0], 'ate': 'bloco', 'grande': '20', 'linha1': 'vendas', 'linha2': 'até o dia 12'}]},
     {'tipo': 'bloco', 'capitulo': 'Família Torrano', 'foco': FOCO['encerra'],
      'cortes': [(5, 38.27, 40.9), (5, 45.01, 55.4), (5, 89.68, 94.3)], 'folga_fim': 0.6},
+    {'tipo': 'fotos', 'dur': 5.4},
     {'tipo': 'final', 'dur': 9.0},
 ]
 
@@ -370,6 +382,7 @@ COMPLETO = [
     {'tipo': 'bloco', 'capitulo': 'Família Torrano', 'foco': FOCO['encerra'],
      'cortes': [(5, 17.35, 18.6), (5, 21.85, 26.4), (5, 26.51, 34.2), (5, 35.95, 38.0), (5, 38.27, 40.9), (5, 41.31, 42.8), (5, 45.01, 55.4),
                 (5, 56.81, 63.9), (5, 64.11, 65.5), (5, 73.96, 76.4), (5, 77.98, 89.1), (5, 89.68, 94.3)], 'folga_fim': 0.8},
+    {'tipo': 'fotos', 'dur': 6.4},
     {'tipo': 'final', 'dur': 9.0},
 ]
 
