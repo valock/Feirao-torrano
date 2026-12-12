@@ -1,5 +1,6 @@
 import React from 'react';
 import {Composition} from 'remotion';
+import {Capa} from './Capa';
 import {Video, type VideoProps} from './Video';
 import {FPS, H, VERSOES, W} from './theme';
 
@@ -23,5 +24,6 @@ export const RemotionRoot: React.FC = () => (
       height={H}
       defaultProps={{versao: 'completo', comAudio: true} satisfies VideoProps}
     />
+    <Composition id="Capa" component={Capa} durationInFrames={1} fps={FPS} width={W} height={H} />
   </>
 );

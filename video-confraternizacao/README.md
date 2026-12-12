@@ -6,8 +6,9 @@ Vídeo institucional: não tem nome nem contato de corretor. A cartela final tra
 
 | Versão | Duração | Para quê |
 |---|---|---|
-| `Reels` | ~1min33 | Instagram Reels, TikTok, Shorts, status do WhatsApp: gancho + melhores falas |
-| `Completo` | ~7min33 | Feed, YouTube, arquivo da empresa: todas as falas, sem as pausas longas |
+| `Reels` | ~1min32 | Instagram Reels, TikTok, Shorts, status do WhatsApp: gancho + melhores falas |
+| `Completo` | ~7min26 | Feed, YouTube, arquivo da empresa: todas as falas, sem as pausas longas |
+| `Capa` | 1 quadro | Capa do Reels e miniatura do YouTube/TikTok: "Somos uma grande família · Feliz 2027!" |
 
 O que tem nos dois:
 
@@ -39,6 +40,8 @@ python3 scripts/gerar_audio.py completo --musica trilha.mp3 --narracao narracao.
 # 5. render
 npm run render:reels
 npm run render:completo
+# 6. capa (tira 3 fotos do vídeo-base para public/capa/ e gera out/torrano-confra-2026-capa.jpg)
+npm run capa
 ```
 
 Para mexer na edição, altere os roteiros `REELS` e `COMPLETO` em `scripts/montar_edicao.py`. Cada corte é
@@ -54,5 +57,5 @@ Detalhes técnicos:
   não aparece. A cartela final é posicionada no drop de 148,60 s;
 - o áudio sai em -14 LUFS e -1,5 dBTP, o padrão de Instagram e TikTok.
 
-Não vão para o repositório: as gravações, o vídeo-base, os áudios e as transcrições brutas. Estão no
+Não vão para o repositório: as gravações, o vídeo-base, os áudios, as transcrições brutas e as fotos da capa. Estão no
 `.gitignore` porque são pesados e particulares.

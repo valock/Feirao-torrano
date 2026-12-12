@@ -4,7 +4,9 @@ Texto institucional da Torrano, sem contato de corretor. Os números são os que
 
 ## Instagram Reels / TikTok
 
-**Capa (texto do 1º quadro):** META DE 2026: +30% → SUPERADA
+**Capa:** `out/torrano-confra-2026-capa.jpg` (gerada com `npm run capa`). Fotos da festa com a frase
+"SOMOS UMA GRANDE FAMÍLIA · ♥ Feliz 2027! Que venha ainda melhor". Suba como capa personalizada no Reels
+e como miniatura no YouTube e no TikTok.
 
 > A meta era crescer 30% em 2026. A gente superou. 🚀
 >
@@ -13,7 +15,7 @@ Texto institucional da Torrano, sem contato de corretor. Os números são os que
 >
 > "O econômico tem dono: é de uma equipe forte, que se ajuda, que comemora e que dá show no feirão."
 >
-> Obrigado, 2026. Vambora, 2027! ❤️
+> Mais que uma empresa, somos uma grande família. Obrigado, 2026. Que 2027 venha ainda melhor para todos nós! ❤️
 >
 > Torrano Negócios Imobiliários · a imobiliária campeã de todas as construtoras de Uberlândia.
 >
@@ -34,12 +36,12 @@ Hashtags: use 5 a 8 no TikTok e até 12 no Instagram. Comece pelas locais (#Uber
 > Neste vídeo:
 > 0:00 Torrano, a imobiliária campeã
 > 0:06 Mercado econômico 2027: "o econômico tem dono"
-> 0:44 Gratidão
-> 2:39 2026 em números: a meta de crescer 30% foi superada
-> 3:46 Fé e parceria
-> 4:39 Superação
-> 5:12 A base de tudo
-> 6:21 Família Torrano
+> 0:37 Gratidão
+> 2:32 2026 em números: a meta de crescer 30% foi superada
+> 3:39 Fé e parceria
+> 4:33 Superação
+> 5:05 A base de tudo
+> 6:14 Família Torrano
 >
 > Torrano Negócios Imobiliários · CRECI PJ/MG 7469 · Uberlândia, MG
 
@@ -52,5 +54,6 @@ Os tempos acima batem com as etiquetas de capítulo do vídeo Completo. Com eles
 - **Buscadores com IA (GEO):** o texto tem uma frase clara sobre a empresa (nome completo + cidade + especialidade
   + CRECI) e frases dos discursos entre aspas. Isso facilita que ChatGPT, Gemini e Perplexity citem a Torrano
   com os dados certos.
-- **Retenção:** a capa e o 1º segundo mostram o gancho "meta superada". As legendas queimadas no vídeo seguram
+- **Retenção:** a capa vende o sentimento (família, união, Feliz 2027) e o 1º segundo do vídeo entrega o
+  gancho "meta superada". As legendas queimadas no vídeo seguram
   quem assiste sem som, que é a maioria no feed.
