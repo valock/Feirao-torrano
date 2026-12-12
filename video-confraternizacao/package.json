@@ -1,0 +1,24 @@
+{
+  "name": "video-confraternizacao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vídeos verticais (Remotion) da confraternização 2026 da Torrano Negócios Imobiliários: Reels de destaques e versão completa, legendados",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "videos": "bash scripts/preparar_videos.sh",
+    "audio": "python3 scripts/gerar_audio.py",
+    "render:reels": "remotion render src/index.ts Reels out/torrano-confra-2026-reels.mp4",
+    "render:completo": "remotion render src/index.ts Completo out/torrano-confra-2026-completo.mp4"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}

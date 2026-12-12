@@ -1,0 +1,9 @@
+node_modules/
+out/
+out_*.log
+# vídeo-base e áudios gerados a partir das gravações (pesados e particulares; refazer com npm run videos / npm run audio)
+public/video/*.mp4
+public/audio/
+# transcrições brutas do Whisper (geradas por scripts/transcrever.py)
+dados/transcricao/
+__pycache__/
