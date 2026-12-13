@@ -7,8 +7,8 @@ import {C, FONT} from './theme';
 
 /**
  * Capa do Reels (1080×1920): família e união, desejando um bom 2027.
- * A foto oficial do grupo comemorando (scripts/fotos_grupo.sh), com a foto posada atrás, como uma
- * pilha de fotos. O que importa fica entre y=240 e y=1680, a parte que a grade do perfil do
+ * A foto do fotógrafo com a empresa inteira acenando, inteira de ponta a ponta (ninguém cortado nas
+ * bordas), com a foto posada atrás, como uma pilha de fotos (scripts/montar_fotos.py → public/fotos/). O que importa fica entre y=240 e y=1680, a parte que a grade do perfil do
  * Instagram mostra (3:4).
  */
 const Foto: React.FC<{
@@ -58,9 +58,9 @@ export const Capa: React.FC = () => {
         <Logo width={470} cor="branco" style={{filter: 'drop-shadow(0 6px 18px rgba(80,0,6,0.4))'}} />
       </div>
 
-      {/* pilha: a posada atrás, a comemorando na frente */}
-      <Foto src="fotos/grupo-1.jpg" x={36} y={392} w={1010} h={766} giro={4} pos="50% 40%" borda={16} />
-      <Foto src="fotos/grupo-2.jpg" x={22} y={404} w={1036} h={784} giro={-2.2} pos="50% 40%" borda={16} />
+      {/* pilha: a posada atrás, a de braços pra cima na frente, na proporção da foto (1,6:1) para não cortar as laterais */}
+      <Foto src="fotos/capa-tras.jpg" x={40} y={446} w={1000} h={638} giro={4.2} pos="50% 50%" borda={16} />
+      <Foto src="fotos/capa-frente.jpg" x={14} y={480} w={1052} h={670} giro={-2} pos="50% 50%" borda={16} />
 
       <div style={{position: 'absolute', top: 1262, left: 0, right: 0, textAlign: 'center', color: C.branco, fontFamily: FONT}}>
         <div style={{fontWeight: 800, fontSize: 58, letterSpacing: '0.08em', lineHeight: 1, textShadow: '0 4px 18px rgba(60,0,6,0.45)'}}>SOMOS UMA GRANDE</div>

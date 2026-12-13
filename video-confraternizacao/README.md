@@ -10,7 +10,7 @@ Vídeo institucional: não tem nome nem contato de corretor. A cartela final tra
 | `ReelsRapido` | ~45 s | Reels/TikTok só de imagens: cortes no tempo da música, palavras na tela, narração no começo |
 | `FotosRapido` | ~59 s | Reels/TikTok com as fotos profissionais da festa, uma a uma no tempo da música, caindo como fotos impressas |
 | `Completo` | ~7min32 | Feed, YouTube, arquivo da empresa: todas as falas, sem as pausas longas |
-| `Capa` | 1 quadro | Capa do Reels e miniatura do YouTube/TikTok: foto oficial do grupo + "Somos uma grande família · Feliz 2027!" |
+| `Capa` | 1 quadro | Capa do Reels e miniatura do YouTube/TikTok: a foto do fotógrafo com a empresa inteira (ninguém cortado nas bordas) + "Somos uma grande família · Feliz 2027!" |
 
 O que tem nos dois:
 
@@ -54,7 +54,7 @@ npm run render:rapido
 python3 scripts/montar_fotos.py --origem /pasta/das/fotos   # escolhe, reduz → public/fotos-festa/ e src/fotos_rapido.json
 python3 scripts/audio_fotos.py --musica trilha.mp3 --narracao narracao.mp3
 npm run render:fotos
-# 6. capa → out/torrano-confra-2026-capa.jpg
+# 6. capa → out/torrano-confra-2026-capa.jpg (as fotos dela saem do montar_fotos.py, em public/fotos/)
 npm run capa
 ```
 

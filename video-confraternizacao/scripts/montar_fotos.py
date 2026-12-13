@@ -38,6 +38,7 @@ NARRACAO_ATRASO = 0.35         # a narração entra junto com a 1ª linha da car
 
 # fotos especiais
 GANCHO = 6241                  # a empresa inteira, mais de perto
+CAPA = {'capa-frente': 6254, 'capa-tras': 6248}   # capa (src/Capa.tsx): a empresa inteira, sem ninguém cortado nas bordas
 DROP_FOTO = 6254               # a empresa inteira de braços pra cima
 PAUSA_1 = (6434, ['somos uma grande', '*família'])
 PAUSA_2 = ((6529, 6542), ['obrigado,', '*2026!'])
@@ -117,11 +118,21 @@ def escolher(origem):
     return normais, p2
 
 
+def fotos_capa(origem):
+    """As fotos da capa, inteiras (3:2, sem cortar as laterais), em public/fotos/."""
+    os.makedirs(os.path.join(RAIZ, 'public/fotos'), exist_ok=True)
+    for nome, num in CAPA.items():
+        im = clarear(ImageOps.exif_transpose(Image.open(os.path.join(origem, f'_DSC{num}.jpg'))).convert('RGB'))
+        im.thumbnail((2400, 2400), Image.LANCZOS)
+        im.save(os.path.join(RAIZ, f'public/fotos/{nome}.jpg'), quality=92, optimize=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--origem', required=True, help='pasta com as fotos _DSCxxxx.jpg baixadas do Drive')
     args = ap.parse_args()
 
+    fotos_capa(args.origem)
     normais, pausa2 = escolher(args.origem)
     fila = iter(normais)
 

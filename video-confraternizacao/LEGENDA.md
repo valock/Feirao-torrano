@@ -4,7 +4,7 @@ Texto institucional da Torrano, sem contato de corretor. Os números são os que
 
 ## Instagram Reels / TikTok
 
-**Capa:** `out/torrano-confra-2026-capa.jpg` (gerada com `npm run capa`). A foto oficial do grupo comemorando,
+**Capa:** `out/torrano-confra-2026-capa.jpg` (gerada com `npm run capa`). A foto do fotógrafo com a empresa inteira acenando, de ponta a ponta,
 em frente ao painel "A campeã de todas as construtoras", com a frase "SOMOS UMA GRANDE FAMÍLIA · ♥ Feliz 2027!
 Que venha ainda melhor". Suba como capa personalizada no Reels e como miniatura no YouTube e no TikTok.
 
