@@ -41,7 +41,7 @@ const Impressa: React.FC<{f: Foto; idade: number; frame: number}> = ({f, idade, 
   const dur = (f.ate - f.de) * FPS;
   // idade 0 = foto do topo (entrando); 1, 2 = já pousadas embaixo
   const entra = idade === 0 ? spring({frame, fps: FPS, config: {damping: 16, stiffness: 420, mass: 0.5}}) : 1;
-  const kb = idade === 0 ? interpolate(frame, [0, Math.max(dur, 8)], [1, f.segura ? 1.1 : 1.04]) : 1;
+  const kb = idade === 0 ? interpolate(frame, [0, Math.max(dur, 8)], [1, f.segura ? 1.05 : 1.03]) : 1; // a foto inteira cresce, sem cortar as bordas
   const escala = interpolate(entra, [0, 1], [1.12, 1]);
   const giro = interpolate(entra, [0, 1], [f.giro * 3, f.giro]);
   const y = interpolate(entra, [0, 1], [-60, 0]);
@@ -58,13 +58,13 @@ const Impressa: React.FC<{f: Foto; idade: number; frame: number}> = ({f, idade, 
         backgroundColor: C.branco,
         borderRadius: 10,
         boxShadow: `0 ${18 + 10 * entra}px ${50 + 20 * entra}px rgba(40,0,4,${0.35 + 0.15 * entra})`,
-        transform: `translateY(${y}px) rotate(${giro}deg) scale(${escala})`,
+        transform: `translateY(${y}px) rotate(${giro}deg) scale(${escala * kb})`,
         opacity: Math.min(1, entra * 3),
         filter: idade > 0 ? `brightness(${1 - 0.08 * idade})` : 'none',
       }}
     >
       <div style={{width: '100%', height: '100%', overflow: 'hidden', borderRadius: 4}}>
-        <Img src={staticFile(f.src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${kb})`}} />
+        <Img src={staticFile(f.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </div>
     </div>
   );

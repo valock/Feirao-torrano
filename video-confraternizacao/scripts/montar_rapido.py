@@ -82,9 +82,9 @@ def main():
         dur = n * TEMPO
         de, ate = round(t, 3), round(t + dur, 3)
         if k == 'moldura:gancho':
-            moldura = {'de': de, 'ate': ate, 'src': 'fotos/grupo-2.jpg', 'linhas': ['Confraternização', '2026']}
+            moldura = {'de': de, 'ate': ate, 'src': 'fotos/todos-acenando.jpg', 'linhas': ['Confraternização', '2026']}
         elif k == 'fotos':
-            fotos = {'de': de, 'ate': ate, 'troca': round(t + dur / 2, 3), 'srcs': ['fotos/grupo-1.jpg', 'fotos/grupo-2.jpg']}
+            fotos = {'de': de, 'ate': ate, 'troca': round(t + dur / 2, 3), 'srcs': ['fotos/todos-posada.jpg', 'fotos/todos-acenando.jpg']}
         elif k in V:
             src, fx, fy = V[k]
             # alterna zoom entrando e saindo; nos cortes de 1 tempo, um "soco" que assenta

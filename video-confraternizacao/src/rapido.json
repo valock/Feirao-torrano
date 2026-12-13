@@ -6,7 +6,7 @@
  "moldura": {
   "de": 0.0,
   "ate": 1.846,
-  "src": "fotos/grupo-2.jpg",
+  "src": "fotos/todos-acenando.jpg",
   "linhas": [
    "Confraternização",
    "2026"
@@ -1019,8 +1019,8 @@
   "ate": 33.231,
   "troca": 31.385,
   "srcs": [
-   "fotos/grupo-1.jpg",
-   "fotos/grupo-2.jpg"
+   "fotos/todos-posada.jpg",
+   "fotos/todos-acenando.jpg"
   ]
  },
  "textos": [

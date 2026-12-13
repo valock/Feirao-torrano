@@ -224,7 +224,7 @@ def montar(seq, nome, longo=False):
             # clique, a foto comemorando; a trilha sobe na virada para o drop da cartela
             dur = item['dur']
             fotos = {'de': round(t, 3), 'ate': round(t + dur, 3), 'troca': round(t + dur * 0.48, 3),
-                     'srcs': ['fotos/grupo-1.jpg', 'fotos/grupo-2.jpg']}
+                     'srcs': ['fotos/todos-posada.jpg', 'fotos/todos-acenando.jpg']}
             t += dur
             ultimo_era_bloco = False
             continue
@@ -343,7 +343,7 @@ REELS = [
      'graficos': [{'tipo': 'meta', 'de': 'bloco', 'ate': 'bloco', 'supera': [2, 'superou', 17.72]}]},
     {'tipo': 'marca', 'dur': 3.4, 'narracao': N_CAMPEA, 'broll': (0, 38.2)},
     {'tipo': 'bloco', 'capitulo': 'Mercado econômico 2027', 'foco': FOCO['flavio'],
-     'cortes': [(0, 5.17, 8.3), (0, 15.61, 17.3), (0, 17.85, 21.5), (0, 25.87, 27.0), (0, 30.21, 37.0)]},
+     'cortes': [(0, 5.17, 8.3), (0, 15.61, 17.3), (0, 17.85, 21.5), (0, 30.21, 37.0)]},
     {'tipo': 'bloco', 'capitulo': 'A base de tudo', 'foco': FOCO['preta'],
      'cortes': [(4, 56.97, 61.5), (4, 66.25, 67.5), (4, 69.15, 70.6), (4, 95.29, 98.2), (4, 100.93, 101.3)]},
     {'tipo': 'bloco', 'capitulo': 'União', 'foco': FOCO['vermelho'], 'cortes': [(3, 74.02, 78.3), (3, 99.88, 105.3)]},
@@ -358,11 +358,11 @@ REELS = [
 # ---------------------------------------------------------------- roteiro: COMPLETO (todas as falas)
 # Trechos tirados: palavrões soltos e brincadeiras paralelas, silêncios longos (aplausos),
 # frases que o áudio não deixa entender com segurança e as falas sobre a concorrência
-# ("tá cheio de gente querendo vender econômico, eles não sabem vender").
+# ("tá cheio de gente querendo vender econômico, eles não sabem vender" e "o econômico tem dono").
 COMPLETO = [
     {'tipo': 'marca', 'dur': 6.6, 'narracao': N_INTEIRA, 'broll': (0, 38.2)},
     {'tipo': 'bloco', 'capitulo': 'Mercado econômico 2027', 'foco': FOCO['flavio'],
-     'cortes': [(0, 0.21, 8.3), (0, 15.61, 21.6), (0, 23.19, 29.6), (0, 30.21, 38.4)]},
+     'cortes': [(0, 0.21, 8.3), (0, 15.61, 21.6), (0, 23.19, 25.7), (0, 27.77, 29.6), (0, 30.21, 38.4)]},
     {'tipo': 'bloco', 'capitulo': 'Gratidão', 'foco': FOCO['rabelo'], 'foco_deitado': (0.5, 0.42),
      'cortes': [(0, 62.9, 67.7), (0, 69.03, 80.5), (0, 88.47, 101.0), (0, 101.2, 102.6), (0, 105.33, 105.9), (1, 0.0, 7.7), (1, 9.36, 23.4),
                 (1, 24.06, 39.9), (1, 41.18, 41.4), (1, 42.84, 47.4), (1, 52.39, 59.3), (1, 60.19, 66.9), (1, 67.73, 84.7), (1, 85.87, 88.5)]},

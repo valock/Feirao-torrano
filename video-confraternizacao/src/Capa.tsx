@@ -59,8 +59,8 @@ export const Capa: React.FC = () => {
       </div>
 
       {/* pilha: a posada atrás, a de braços pra cima na frente, na proporção da foto (1,6:1) para não cortar as laterais */}
-      <Foto src="fotos/capa-tras.jpg" x={40} y={446} w={1000} h={638} giro={4.2} pos="50% 50%" borda={16} />
-      <Foto src="fotos/capa-frente.jpg" x={14} y={480} w={1052} h={670} giro={-2} pos="50% 50%" borda={16} />
+      <Foto src="fotos/todos-posada.jpg" x={40} y={446} w={1000} h={638} giro={4.2} pos="50% 50%" borda={16} />
+      <Foto src="fotos/todos-acenando.jpg" x={14} y={480} w={1052} h={670} giro={-2} pos="50% 50%" borda={16} />
 
       <div style={{position: 'absolute', top: 1262, left: 0, right: 0, textAlign: 'center', color: C.branco, fontFamily: FONT}}>
         <div style={{fontWeight: 800, fontSize: 58, letterSpacing: '0.08em', lineHeight: 1, textShadow: '0 4px 18px rgba(60,0,6,0.45)'}}>SOMOS UMA GRANDE</div>

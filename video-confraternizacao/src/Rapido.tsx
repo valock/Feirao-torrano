@@ -81,19 +81,19 @@ const Gancho: React.FC<{m: Rapido['moldura']}> = ({m}) => {
       <div
         style={{
           position: 'absolute',
-          left: 24,
-          top: 470,
-          width: 1032,
-          height: 782,
+          left: 40,
+          top: 532,
+          width: 1000,
+          height: 657,
           padding: 16,
           backgroundColor: C.branco,
           borderRadius: 26,
           boxShadow: '0 30px 70px rgba(0,0,0,0.5)',
-          transform: `rotate(${interpolate(entra, [0, 1], [-8, -2])}deg) scale(${0.85 + 0.15 * entra})`,
+          transform: `rotate(${interpolate(entra, [0, 1], [-8, -2])}deg) scale(${(0.85 + 0.15 * entra) * (1 + (kb - 1) * 0.5)})`,
         }}
       >
         <div style={{width: '100%', height: '100%', overflow: 'hidden', borderRadius: 14}}>
-          <Img src={staticFile(m.src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${kb})`, transformOrigin: '50% 55%'}} />
+          <Img src={staticFile(m.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
         </div>
       </div>
       <div style={{position: 'absolute', top: 1300, left: 0, right: 0, textAlign: 'center', color: C.branco, fontFamily: FONT, transform: `scale(${0.6 + 0.4 * titulo})`, opacity: titulo}}>

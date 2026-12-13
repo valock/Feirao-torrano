@@ -9,8 +9,9 @@ export const Coracao: React.FC<{size: number; cor: string}> = ({size, cor}) => (
 );
 
 /**
- * "Foto oficial" logo depois de "a Torrano é uma grande família": flash de câmera, a foto posada do
- * grupo, um segundo clique e a foto comemorando. Fundo com a própria foto desfocada.
+ * "Foto oficial" logo depois de "a Torrano é uma grande família": flash de câmera, a foto posada da
+ * empresa inteira, um segundo clique e a foto acenando. A moldura tem a proporção da foto (1,6:1) e
+ * a foto aparece inteira, sem cortar ninguém nas pontas. Fundo com a própria foto desfocada.
  */
 const Conteudo: React.FC<{f: Fotos}> = ({f}) => {
   const frame = useCurrentFrame();
@@ -31,7 +32,8 @@ const Conteudo: React.FC<{f: Fotos}> = ({f}) => {
   const soco = segunda ? interpolate(local, [0, 8], [1.05, 1], {extrapolateRight: 'clamp'}) : 1;
   const giro = segunda ? interpolate(local, [0, durLocal], [1.8, 1.2]) : interpolate(entra, [0, 1], [-9, -2]);
   const escala = (0.82 + 0.18 * entra) * soco;
-  const kb = interpolate(local, [0, durLocal], [1.0, 1.1]); // Ken Burns dentro da moldura
+  const kb = interpolate(local, [0, durLocal], [1.0, 1.1]); // Ken Burns do fundo desfocado
+  const cresce = interpolate(local, [0, durLocal], [1.0, 1.04]); // a moldura inteira cresce: a foto nunca é cortada
   const titulo = spring({frame: frame - 6, fps: FPS, config: {damping: 15, stiffness: 140}});
   const rodape = spring({frame: frame - 14, fps: FPS, config: {damping: 18, stiffness: 120}});
   const sai = interpolate(frame, [dur - 6, dur], [1, 0.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -51,20 +53,20 @@ const Conteudo: React.FC<{f: Fotos}> = ({f}) => {
       <div
         style={{
           position: 'absolute',
-          left: 24,
-          top: 640,
-          width: 1032,
-          height: 782,
+          left: 40,
+          top: 703,
+          width: 1000,
+          height: 657,
           padding: 16,
           backgroundColor: C.branco,
           borderRadius: 26,
           boxShadow: '0 30px 70px rgba(0,0,0,0.5)',
-          transform: `rotate(${giro}deg) scale(${escala})`,
+          transform: `rotate(${giro}deg) scale(${escala * cresce})`,
           opacity: Math.min(1, entra * 2) * sai,
         }}
       >
         <div style={{width: '100%', height: '100%', overflow: 'hidden', borderRadius: 14}}>
-          <Img src={src} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 40%', transform: `scale(${kb})`, transformOrigin: '50% 55%'}} />
+          <Img src={src} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
         </div>
       </div>
 

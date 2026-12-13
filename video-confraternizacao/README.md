@@ -6,10 +6,10 @@ Vídeo institucional: não tem nome nem contato de corretor. A cartela final tra
 
 | Versão | Duração | Para quê |
 |---|---|---|
-| `Reels` | ~1min37 | Instagram Reels, TikTok, Shorts, status do WhatsApp: gancho + melhores falas |
+| `Reels` | ~1min35 | Instagram Reels, TikTok, Shorts, status do WhatsApp: gancho + melhores falas |
 | `ReelsRapido` | ~45 s | Reels/TikTok só de imagens: cortes no tempo da música, palavras na tela, narração no começo |
 | `FotosRapido` | ~59 s | Reels/TikTok com as fotos profissionais da festa, uma a uma no tempo da música, caindo como fotos impressas |
-| `Completo` | ~7min32 | Feed, YouTube, arquivo da empresa: todas as falas, sem as pausas longas |
+| `Completo` | ~7min31 | Feed, YouTube, arquivo da empresa: todas as falas, sem as pausas longas |
 | `Capa` | 1 quadro | Capa do Reels e miniatura do YouTube/TikTok: a foto do fotógrafo com a empresa inteira (ninguém cortado nas bordas) + "Somos uma grande família · Feliz 2027!" |
 
 O que tem nos dois:
@@ -17,14 +17,15 @@ O que tem nos dois:
 - **legenda palavra a palavra** (Montserrat Black, pílula vermelha da Torrano na palavra falada), gerada com o
   Whisper large-v3-turbo e revisada (nomes, "Sinduscon", "turnover", "feirão"…);
 - **zoom in / zoom out**: alterna plano aberto e fechado a cada corte (esconde os jump cuts), troca suave de
-  enquadramento nas falas longas e um "soco" de zoom nas palavras fortes (*superou*, *dono*, *alicerce*,
+  enquadramento nas falas longas e um "soco" de zoom nas palavras fortes (*superou*, *forte*, *alicerce*,
   *vambora*, *família*, *trem bala*…);
 - **vinhetas com a logo** entre um orador e outro (faixas grafite e vermelha + logo branca, com whoosh e impacto);
 - **narração** (ElevenLabs, voz David): "Torrano, a imobiliária campeã…" na vinheta de marca e a frase inteira
   na cartela final;
 - **trilha** (licenciada) baixa sob as falas, subindo nas vinhetas; a logo final cai no *drop* da música;
 - **foto oficial**: logo depois de "a Torrano é uma grande família, eu amo muito vocês", flash e clique de câmera
-  com a foto posada do grupo, um segundo clique com a foto comemorando ("Feliz 2027!") e a cartela no drop;
+  com a foto do fotógrafo com a empresa inteira posada, um segundo clique com todos acenando ("Feliz 2027!"),
+  as duas inteiras, sem ninguém cortado nas bordas, e a cartela no drop;
 - gráficos: "META DE 2026 +30% → SUPERADA" no gancho, "20 VENDAS ATÉ O DIA 12", etiquetas de capítulo;
 - palavrões: fora do Reels; no Completo, cortados ou com bip (e mascarados na legenda).
 

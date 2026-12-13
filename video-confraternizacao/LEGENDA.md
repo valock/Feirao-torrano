@@ -13,7 +13,7 @@ Que venha ainda melhor". Suba como capa personalizada no Reels e como miniatura 
 > Na confraternização de fim de ano, a equipe Torrano comemorou um ano de recordes no mercado econômico em
 > Uberlândia. Também agradeceu a quem faz isso acontecer: corretores, gestores e famílias.
 >
-> "O econômico tem dono: é de uma equipe forte, que se ajuda, que comemora e que dá show no feirão."
+> "O econômico é de uma equipe forte, que se ajuda, que comemora e que dá show no feirão."
 >
 > Mais que uma empresa, somos uma grande família. Obrigado, 2026. Que 2027 venha ainda melhor para todos nós! ❤️
 >
@@ -63,13 +63,13 @@ para a rede de quem foi marcado). Crédito ao fotógrafo na legenda, se ele quis
 >
 > Neste vídeo:
 > 0:00 Torrano, a imobiliária campeã
-> 0:06 Mercado econômico 2027: "o econômico tem dono"
-> 0:37 Gratidão
-> 2:32 2026 em números: a meta de crescer 30% foi superada
-> 3:39 Fé e parceria
-> 4:33 Superação
-> 5:05 A base de tudo
-> 6:14 Família Torrano
+> 0:06 Mercado econômico 2027
+> 0:36 Gratidão
+> 2:31 2026 em números: a meta de crescer 30% foi superada
+> 3:38 Fé e parceria
+> 4:32 Superação
+> 5:04 A base de tudo
+> 6:13 Família Torrano
 >
 > Torrano Negócios Imobiliários · CRECI PJ/MG 7469 · Uberlândia, MG
 
