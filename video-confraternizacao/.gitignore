@@ -8,3 +8,5 @@ public/audio/
 dados/transcricao/
 __pycache__/
 public/fotos/
+# fotos profissionais da festa (baixadas do Drive do fotógrafo; refazer com scripts/montar_fotos.py)
+public/fotos-festa/

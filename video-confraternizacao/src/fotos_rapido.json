@@ -1,0 +1,915 @@
+{
+ "duracao": 58.782,
+ "tempo": 0.461538,
+ "drops": [
+  7.385,
+  24.0,
+  38.769
+ ],
+ "cliques": [
+  0.0,
+  20.308,
+  20.538,
+  20.769,
+  21.0,
+  21.231,
+  21.462,
+  21.692,
+  21.923,
+  22.154,
+  36.923,
+  49.846,
+  50.077,
+  50.308,
+  50.538,
+  50.769,
+  51.0,
+  51.231,
+  51.462
+ ],
+ "fotos": [
+  {
+   "de": 0.0,
+   "ate": 1.846,
+   "src": "fotos-festa/DSC6241.jpg",
+   "w": 1600,
+   "h": 1063,
+   "giro": -1.4,
+   "dx": 0,
+   "segura": true
+  },
+  {
+   "de": 1.846,
+   "ate": 2.769,
+   "src": "fotos-festa/DSC6278.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 2.769,
+   "ate": 3.692,
+   "src": "fotos-festa/DSC6282.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 3.692,
+   "ate": 4.615,
+   "src": "fotos-festa/DSC6290.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 3.4,
+   "dx": 22
+  },
+  {
+   "de": 4.615,
+   "ate": 5.538,
+   "src": "fotos-festa/DSC6294.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 5.538,
+   "ate": 6.0,
+   "src": "fotos-festa/DSC6305.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 6.0,
+   "ate": 6.462,
+   "src": "fotos-festa/DSC6312.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.6,
+   "dx": 34
+  },
+  {
+   "de": 6.462,
+   "ate": 6.692,
+   "src": "fotos-festa/DSC6318.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 6.692,
+   "ate": 6.923,
+   "src": "fotos-festa/DSC6320.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 6.923,
+   "ate": 7.154,
+   "src": "fotos-festa/DSC6326.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 7.154,
+   "ate": 7.385,
+   "src": "fotos-festa/DSC6329.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 7.385,
+   "ate": 8.308,
+   "src": "fotos-festa/DSC6254.jpg",
+   "w": 1600,
+   "h": 999,
+   "giro": -1.4,
+   "dx": 0
+  },
+  {
+   "de": 8.308,
+   "ate": 9.231,
+   "src": "fotos-festa/DSC6331.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 9.231,
+   "ate": 10.154,
+   "src": "fotos-festa/DSC6332.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 10.154,
+   "ate": 10.615,
+   "src": "fotos-festa/DSC6336.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.6,
+   "dx": 34
+  },
+  {
+   "de": 10.615,
+   "ate": 11.077,
+   "src": "fotos-festa/DSC6340.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 11.077,
+   "ate": 12.0,
+   "src": "fotos-festa/DSC6344.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 12.0,
+   "ate": 12.923,
+   "src": "fotos-festa/DSC6351.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 12.923,
+   "ate": 13.385,
+   "src": "fotos-festa/DSC6357.jpg",
+   "w": 1600,
+   "h": 900,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 13.385,
+   "ate": 13.846,
+   "src": "fotos-festa/DSC6360.jpg",
+   "w": 1600,
+   "h": 900,
+   "giro": 3.4,
+   "dx": 22
+  },
+  {
+   "de": 13.846,
+   "ate": 14.769,
+   "src": "fotos-festa/DSC6362.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 14.769,
+   "ate": 15.692,
+   "src": "fotos-festa/DSC6368.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 15.692,
+   "ate": 16.154,
+   "src": "fotos-festa/DSC6376.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.6,
+   "dx": 34
+  },
+  {
+   "de": 16.154,
+   "ate": 16.615,
+   "src": "fotos-festa/DSC6381.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 16.615,
+   "ate": 17.538,
+   "src": "fotos-festa/DSC6385.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 17.538,
+   "ate": 18.462,
+   "src": "fotos-festa/DSC6389.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 18.462,
+   "ate": 18.923,
+   "src": "fotos-festa/DSC6393.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 18.923,
+   "ate": 19.385,
+   "src": "fotos-festa/DSC6395.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 3.4,
+   "dx": 22
+  },
+  {
+   "de": 19.385,
+   "ate": 19.846,
+   "src": "fotos-festa/DSC6400.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 19.846,
+   "ate": 20.308,
+   "src": "fotos-festa/DSC6403.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 20.308,
+   "ate": 20.538,
+   "src": "fotos-festa/DSC6660.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.6,
+   "dx": 34
+  },
+  {
+   "de": 20.538,
+   "ate": 20.769,
+   "src": "fotos-festa/DSC6661.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 20.769,
+   "ate": 21.0,
+   "src": "fotos-festa/DSC6662.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 21.0,
+   "ate": 21.231,
+   "src": "fotos-festa/DSC6663.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 21.231,
+   "ate": 21.462,
+   "src": "fotos-festa/DSC6664.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 21.462,
+   "ate": 21.692,
+   "src": "fotos-festa/DSC6665.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 3.4,
+   "dx": 22
+  },
+  {
+   "de": 21.692,
+   "ate": 21.923,
+   "src": "fotos-festa/DSC6667.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 21.923,
+   "ate": 22.154,
+   "src": "fotos-festa/DSC6668.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 22.154,
+   "ate": 24.0,
+   "src": "fotos-festa/DSC6434.jpg",
+   "w": 1600,
+   "h": 900,
+   "giro": -1.4,
+   "dx": 0,
+   "segura": true
+  },
+  {
+   "de": 24.0,
+   "ate": 24.923,
+   "src": "fotos-festa/DSC6407.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 24.923,
+   "ate": 25.846,
+   "src": "fotos-festa/DSC6416.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 25.846,
+   "ate": 26.308,
+   "src": "fotos-festa/DSC6419.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 26.308,
+   "ate": 26.769,
+   "src": "fotos-festa/DSC6458.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 26.769,
+   "ate": 27.692,
+   "src": "fotos-festa/DSC6478.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 3.4,
+   "dx": 22
+  },
+  {
+   "de": 27.692,
+   "ate": 28.615,
+   "src": "fotos-festa/DSC6482.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 28.615,
+   "ate": 29.077,
+   "src": "fotos-festa/DSC6489.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 29.077,
+   "ate": 29.538,
+   "src": "fotos-festa/DSC6494.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.6,
+   "dx": 34
+  },
+  {
+   "de": 29.538,
+   "ate": 30.462,
+   "src": "fotos-festa/DSC6499.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 30.462,
+   "ate": 31.385,
+   "src": "fotos-festa/DSC6503.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 31.385,
+   "ate": 31.846,
+   "src": "fotos-festa/DSC6513.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 31.846,
+   "ate": 32.308,
+   "src": "fotos-festa/DSC6514.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 32.308,
+   "ate": 33.231,
+   "src": "fotos-festa/DSC6519.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 3.4,
+   "dx": 22
+  },
+  {
+   "de": 33.231,
+   "ate": 34.154,
+   "src": "fotos-festa/DSC6526.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 34.154,
+   "ate": 34.615,
+   "src": "fotos-festa/DSC6546.jpg",
+   "w": 1600,
+   "h": 900,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 34.615,
+   "ate": 35.077,
+   "src": "fotos-festa/DSC6549.jpg",
+   "w": 1600,
+   "h": 900,
+   "giro": -3.6,
+   "dx": 34
+  },
+  {
+   "de": 35.077,
+   "ate": 35.538,
+   "src": "fotos-festa/DSC6552.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 35.538,
+   "ate": 36.0,
+   "src": "fotos-festa/DSC6564.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 36.0,
+   "ate": 36.462,
+   "src": "fotos-festa/DSC6568.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 36.462,
+   "ate": 36.923,
+   "src": "fotos-festa/DSC6580.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 36.923,
+   "ate": 38.769,
+   "src": "fotos-festa/DSC6531.jpg",
+   "w": 1600,
+   "h": 900,
+   "giro": -1.4,
+   "dx": 0,
+   "segura": true
+  },
+  {
+   "de": 38.769,
+   "ate": 39.692,
+   "src": "fotos-festa/DSC6581.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 39.692,
+   "ate": 40.615,
+   "src": "fotos-festa/DSC6592.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 40.615,
+   "ate": 41.077,
+   "src": "fotos-festa/DSC6598.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.6,
+   "dx": 34
+  },
+  {
+   "de": 41.077,
+   "ate": 41.538,
+   "src": "fotos-festa/DSC6602.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 41.538,
+   "ate": 42.462,
+   "src": "fotos-festa/DSC6606.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 42.462,
+   "ate": 43.385,
+   "src": "fotos-festa/DSC6609.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 43.385,
+   "ate": 43.846,
+   "src": "fotos-festa/DSC6613.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 43.846,
+   "ate": 44.308,
+   "src": "fotos-festa/DSC6619.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 3.4,
+   "dx": 22
+  },
+  {
+   "de": 44.308,
+   "ate": 45.231,
+   "src": "fotos-festa/DSC6624.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 45.231,
+   "ate": 46.154,
+   "src": "fotos-festa/DSC6627.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 46.154,
+   "ate": 46.615,
+   "src": "fotos-festa/DSC6632.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.6,
+   "dx": 34
+  },
+  {
+   "de": 46.615,
+   "ate": 47.077,
+   "src": "fotos-festa/DSC6639.jpg",
+   "w": 933,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 47.077,
+   "ate": 48.0,
+   "src": "fotos-festa/DSC6643.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 48.0,
+   "ate": 48.923,
+   "src": "fotos-festa/DSC6647.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 48.923,
+   "ate": 49.385,
+   "src": "fotos-festa/DSC6652.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 49.385,
+   "ate": 49.846,
+   "src": "fotos-festa/DSC6659.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 3.4,
+   "dx": 22
+  },
+  {
+   "de": 49.846,
+   "ate": 50.077,
+   "src": "fotos-festa/DSC6672.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -2.6,
+   "dx": -34
+  },
+  {
+   "de": 50.077,
+   "ate": 50.308,
+   "src": "fotos-festa/DSC6673.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 1.6,
+   "dx": 14
+  },
+  {
+   "de": 50.308,
+   "ate": 50.538,
+   "src": "fotos-festa/DSC6674.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.6,
+   "dx": 34
+  },
+  {
+   "de": 50.538,
+   "ate": 50.769,
+   "src": "fotos-festa/DSC6675.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.2,
+   "dx": -18
+  },
+  {
+   "de": 50.769,
+   "ate": 51.0,
+   "src": "fotos-festa/DSC6678.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -3.2,
+   "dx": -26
+  },
+  {
+   "de": 51.0,
+   "ate": 51.231,
+   "src": "fotos-festa/DSC6685.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 2.6,
+   "dx": 30
+  },
+  {
+   "de": 51.231,
+   "ate": 51.462,
+   "src": "fotos-festa/DSC6687.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": -1.8,
+   "dx": -12
+  },
+  {
+   "de": 51.462,
+   "ate": 51.692,
+   "src": "fotos-festa/DSC6688.jpg",
+   "w": 900,
+   "h": 1600,
+   "giro": 3.4,
+   "dx": 22
+  }
+ ],
+ "textos": [
+  {
+   "de": 0.277,
+   "ate": 1.846,
+   "linhas": [
+    "o melhor de 2026",
+    "*em fotos"
+   ]
+  },
+  {
+   "de": 2.308,
+   "ate": 6.0,
+   "linhas": [
+    "um dia",
+    "*inesquecível"
+   ]
+  },
+  {
+   "de": 7.385,
+   "ate": 11.077,
+   "linhas": [
+    "*time torrano"
+   ]
+  },
+  {
+   "de": 11.077,
+   "ate": 14.769,
+   "linhas": [
+    "equipe",
+    "*campeã"
+   ]
+  },
+  {
+   "de": 14.769,
+   "ate": 18.462,
+   "linhas": [
+    "*união"
+   ]
+  },
+  {
+   "de": 18.462,
+   "ate": 20.308,
+   "linhas": [
+    "*gratidão"
+   ]
+  },
+  {
+   "de": 22.154,
+   "ate": 24.0,
+   "linhas": [
+    "somos uma grande",
+    "*família"
+   ]
+  },
+  {
+   "de": 25.846,
+   "ate": 29.538,
+   "linhas": [
+    "quem trabalha junto",
+    "*comemora junto"
+   ]
+  },
+  {
+   "de": 31.385,
+   "ate": 35.077,
+   "linhas": [
+    "cada um",
+    "*faz a diferença"
+   ]
+  },
+  {
+   "de": 36.923,
+   "ate": 38.769,
+   "linhas": [
+    "obrigado,",
+    "*2026!"
+   ]
+  },
+  {
+   "de": 40.615,
+   "ate": 44.308,
+   "linhas": [
+    "que venha",
+    "*2027!"
+   ]
+  },
+  {
+   "de": 46.154,
+   "ate": 49.846,
+   "linhas": [
+    "juntos somos",
+    "*mais fortes"
+   ]
+  }
+ ],
+ "vinhetas": [
+  51.692
+ ],
+ "final": {
+  "de": 51.692,
+  "ate": 58.782,
+  "linhas": [
+   {
+    "t": 0.35,
+    "s": "A imobiliária campeã",
+    "grande": true
+   },
+   {
+    "t": 0.8,
+    "s": "de todas as construtoras de Uberlândia"
+   },
+   {
+    "t": 1.5,
+    "s": "♥ Feliz 2027!",
+    "destaque": true
+   }
+  ]
+ },
+ "audio": "audio/mix-fotos.wav",
+ "som": {
+  "musica_ini": 52.595,
+  "narracao": 52.042,
+  "drop": 7.385
+ }
+}

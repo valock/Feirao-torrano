@@ -10,6 +10,7 @@
     "render:reels": "remotion render src/index.ts Reels out/torrano-confra-2026-reels.mp4",
     "render:completo": "remotion render src/index.ts Completo out/torrano-confra-2026-completo.mp4",
     "render:rapido": "remotion render src/index.ts ReelsRapido out/torrano-confra-2026-reels-rapido.mp4",
+    "render:fotos": "remotion render src/index.ts FotosRapido out/torrano-confra-2026-reels-fotos.mp4",
     "capa": "remotion still src/index.ts Capa out/torrano-confra-2026-capa.jpg --image-format=jpeg --jpeg-quality=95"
   },
   "license": "UNLICENSED",

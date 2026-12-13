@@ -37,6 +37,21 @@ competir com o outro.
 >
 > #Torrano #Uberlandia #ImobiliariaUberlandia #MinhaCasaMinhaVida #Confraternizacao #Retrospectiva2026 #Feliz2027
 
+## Reels de fotos (~59 s)
+
+Carrossel em vídeo: funciona bem para marcar as pessoas que aparecem nas fotos (cada marcação leva o vídeo
+para a rede de quem foi marcado). Crédito ao fotógrafo na legenda, se ele quiser ser citado.
+
+> A nossa confra 2026 em fotos. 📸 Um dia inesquecível com o time inteiro, as famílias e muita gente querida.
+>
+> Somos uma grande família. Obrigado, 2026, e que venha 2027! ❤️
+>
+> Marque quem estava lá 👇
+>
+> Torrano Negócios Imobiliários · a imobiliária campeã de todas as construtoras de Uberlândia.
+>
+> #Torrano #Uberlandia #ImobiliariaUberlandia #Confraternizacao #Confra2026 #TimeTorrano #Feliz2027
+
 ## YouTube (versão Completo)
 
 **Título:** Torrano Negócios Imobiliários | Confraternização 2026: meta superada e os planos para 2027 em Uberlândia

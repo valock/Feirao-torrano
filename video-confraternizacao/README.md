@@ -8,6 +8,7 @@ Vídeo institucional: não tem nome nem contato de corretor. A cartela final tra
 |---|---|---|
 | `Reels` | ~1min37 | Instagram Reels, TikTok, Shorts, status do WhatsApp: gancho + melhores falas |
 | `ReelsRapido` | ~45 s | Reels/TikTok só de imagens: cortes no tempo da música, palavras na tela, narração no começo |
+| `FotosRapido` | ~59 s | Reels/TikTok com as fotos profissionais da festa, uma a uma no tempo da música, caindo como fotos impressas |
 | `Completo` | ~7min32 | Feed, YouTube, arquivo da empresa: todas as falas, sem as pausas longas |
 | `Capa` | 1 quadro | Capa do Reels e miniatura do YouTube/TikTok: foto oficial do grupo + "Somos uma grande família · Feliz 2027!" |
 
@@ -49,6 +50,10 @@ npm run render:completo
 python3 scripts/montar_rapido.py
 python3 scripts/audio_rapido.py --musica trilha.mp3 --narracao narracao.mp3
 npm run render:rapido
+# Reels de fotos: baixe a pasta do fotógrafo (_DSC6241 … _DSC6693) e aponte para ela
+python3 scripts/montar_fotos.py --origem /pasta/das/fotos   # escolhe, reduz → public/fotos-festa/ e src/fotos_rapido.json
+python3 scripts/audio_fotos.py --musica trilha.mp3 --narracao narracao.mp3
+npm run render:fotos
 # 6. capa → out/torrano-confra-2026-capa.jpg
 npm run capa
 ```
@@ -58,6 +63,10 @@ Para mexer na edição, altere os roteiros `REELS` e `COMPLETO` em `scripts/mont
 Depois rode os passos 3 a 5. `node scripts/stills.mjs Reels 0.5 10 30` gera quadros de conferência
 em `out/stills/`.
 
+No Reels de fotos, `POSES` em `scripts/montar_fotos.py` lista cada pose (trecho da numeração das fotos) e
+quantas fotos usar dela; de cada pedaço fica a mais nítida, e as fotos escuras (tenda, sombra) ganham uma
+correção de gama. As fotos de destaque (gancho, drop, pausas e as rajadas) são fixadas no começo do arquivo.
+
 Detalhes técnicos:
 
 - dois trechos foram filmados com o celular deitado (fim da parte 2 e começo da parte 3). Eles são girados de
@@ -66,5 +75,6 @@ Detalhes técnicos:
   não aparece. A cartela final é posicionada no drop de 148,60 s;
 - o áudio sai em -14 LUFS e -1,5 dBTP, o padrão de Instagram e TikTok.
 
-Não vão para o repositório: as gravações, o vídeo-base, os áudios, as transcrições brutas e as fotos do grupo. Estão no
+Não vão para o repositório: as gravações, o vídeo-base, os áudios, as transcrições brutas e as fotos (do grupo e
+da festa). Estão no
 `.gitignore` porque são pesados e particulares.
